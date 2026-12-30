@@ -46,13 +46,13 @@ async function loadViewer(){
  const gl=gl2||canvas.getContext('webgl',options);
  if(!gl||(!gl2&&!gl.getExtension('OES_element_index_uint')))return showStills();
  status.textContent='Loading 3D view…';
- await Promise.all([loadScript('assets/three-r160.min.js'),loadScript('assets/home/scan.js?v=43')]);
- if(!window.THREE||!window.Scene17||gl.isContextLost())return showStills();
+ await Promise.all([loadScript('assets/three-r160.min.js'),loadScript('assets/home/scan.js?v=rs2')]);
+ if(!window.THREE||!window.RealSeeScan||gl.isContextLost())return showStills();
  const renderer=new THREE.WebGLRenderer({canvas,context:gl,...options});
- initViewer(window.Scene17,renderer,gl);
+ await initViewer(window.RealSeeScan,renderer,gl);
 }
 
-function initViewer(source,renderer,gl){
+async function initViewer(source,renderer,gl){
 const T=THREE,scene=new T.Scene,camera=new T.PerspectiveCamera(34,1,.055,110);
 camera.up.set(0,0,1); renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
 function decode(data){
@@ -77,46 +77,71 @@ function geometry(v,c){
  }
  return m;
 }
-// The mesh is unchanged. Its indices use signed deltas and unsigned LEB128.
-function indices(data,count){
- const bytes=decode(data),out=new Uint32Array(count);
- let n=0,last=0;
- for(let i=0;i<count;i++){
-   let x=0,shift=0,b;
-   do{ b=bytes[n++];x|=(b&127)<<shift;shift+=7 }while(b&128);
-   last+=(x>>>1)^-(x&1);
-   out[i]=last;
+// The UVs refer to the four tiles in the original capture, packed into one atlas.
+const g=geometry(source.v);
+g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(decode(source.uv).buffer),2,true));
+const atlas=await new T.TextureLoader().loadAsync(source.albedo);
+atlas.colorSpace=T.SRGBColorSpace;
+atlas.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+const mesh=new T.Mesh(g,new T.MeshBasicMaterial({map:atlas,side:T.DoubleSide})),pg=geometry(source.p,source.rgb);
+const cloud=new T.Points(pg,new T.PointsMaterial({vertexColors:true,size:.09,sizeAttenuation:true}));
+// Project the measured stations at the same camera transform as the scan.
+// Screen-space strokes remain legible against bright floors and dark point clouds.
+const pathColor=getComputedStyle(canvas).getPropertyValue('--accent-light').trim()||'#92c9ff';
+const path=vtx(source.path),dir=vtx(source.view);
+const overlay=document.createElement('canvas');
+overlay.style.pointerEvents='none';overlay.setAttribute('aria-hidden','true');overlay.hidden=true;
+canvas.after(overlay);
+const pen=overlay.getContext('2d'),point=new T.Vector3();
+function drawPath(){
+ overlay.hidden=!track;
+ if(!track)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,ratio=renderer.getPixelRatio();
+ if(overlay.width!==canvas.width||overlay.height!==canvas.height){
+  overlay.width=canvas.width;overlay.height=canvas.height;
  }
- return out;
+ pen.setTransform(ratio,0,0,ratio,0,0);pen.clearRect(0,0,w,h);
+ function project(buf,j){
+  point.fromArray(buf,3*j).project(camera);
+  return [(point.x+1)*w/2,(1-point.y)*h/2];
+ }
+ const pts=Array.from({length:seen},(_,i)=>project(path,i));
+ const ink='#0a2543',gold='#ffb456';
+ pen.lineCap='round';pen.lineJoin='round';
+ pen.beginPath();pen.moveTo(...pts[0]);
+ for(const p of pts.slice(1))pen.lineTo(...p);
+ pen.setLineDash([5,5]);pen.strokeStyle='rgba(6,25,45,.82)';pen.lineWidth=3.4;pen.stroke();
+ pen.strokeStyle=pathColor;pen.lineWidth=1.65;pen.stroke();pen.setLineDash([]);
+ const [x,y]=pts[seen-1],[dx,dy]=project(dir,seen-1);
+ const a=Math.atan2(dy-y,dx-x);
+ pen.fillStyle=gold;pen.strokeStyle=ink;pen.lineWidth=1.45;
+ pen.beginPath();pen.moveTo(x+15*Math.cos(a),y+15*Math.sin(a));
+ for(const s of [-1,1])pen.lineTo(x+7*Math.cos(a+s*.55),y+7*Math.sin(a+s*.55));
+ pen.closePath();pen.fill();pen.stroke();
+ pts.forEach(([x,y],j)=>{
+  const active=j===seen-1;
+  pen.fillStyle=active?gold:j===0?pathColor:'#f1f8ff';
+  pen.beginPath();pen.arc(x,y,active?5.3:j===0?4:2.8,0,Math.PI*2);pen.fill();pen.stroke();
+ });
 }
-const g=geometry(source.v,source.c),idx=indices(source.faces,source.indexCount);
-g.setIndex(new T.BufferAttribute(idx,1));
-const mesh=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})),pg=geometry(source.p,source.rgb);
-const cloud=new T.Points(pg,new T.PointsMaterial({vertexColors:true,size:.074,sizeAttenuation:true}));
-const pathColor=getComputedStyle(canvas).getPropertyValue('--accent-light').trim()||0x92c9ff;
-const path=geometry(source.path),dir=vtx(source.view),guide=new T.Line(path,new T.LineBasicMaterial({color:pathColor,transparent:true,opacity:.84,depthTest:false}));
-guide.renderOrder=3;
-const mark=new T.Mesh(new T.SphereGeometry(.085,14,8),new T.MeshBasicMaterial({color:0xffb456,depthTest:false,transparent:true}));mark.renderOrder=6;
-const arrow=new T.ArrowHelper(new T.Vector3(0,0,1),new T.Vector3(),.49,0xffb456,.16,.12);
-scene.add(mesh,cloud,guide,mark,arrow);
-for(const key of ["v","p","c","rgb","faces","view","path"])delete source[key];
-let az=-.505,tilt=.83,zoom=1,seen=449,solid=true,track=false;
-const center=new T.Vector3(-.68,1.62,.55);
+scene.add(mesh,cloud);
+
+for(const key of ["v","p","uv","rgb","albedo","view","path"])delete source[key];
+let az=-76*Math.PI/180,tilt=57*Math.PI/180,zoom=1,seen=source.offsets.length,solid=true,track=false;
+const center=new T.Vector3(-2.41,-.85,.67);
 function draw(){
  if(gl.isContextLost())return;
  const aspect=camera.aspect;
  
- const distance=Math.max(10.7/aspect/.60,16.36)/zoom;
- camera.position.set(Math.cos(az)*Math.cos(tilt),Math.sin(az)*Math.cos(tilt),Math.sin(tilt)).multiplyScalar(distance).add(center);camera.lookAt(center);renderer.render(scene,camera)
+ const distance=Math.max(27.8/aspect,19.6)/zoom;
+ camera.position.set(Math.cos(az)*Math.cos(tilt),Math.sin(az)*Math.cos(tilt),Math.sin(tilt)).multiplyScalar(distance).add(center);camera.lookAt(center);renderer.render(scene,camera);drawPath()
 }
 function refresh(){
- mesh.visible=solid;cloud.visible=!solid;guide.visible=mark.visible=arrow.visible=track;
- pg.setDrawRange(0,source.offsets[seen-1]);path.setDrawRange(0,seen);
- mark.position.fromArray(path.getAttribute('position').array,(seen-1)*3);
- arrow.position.copy(mark.position);arrow.setDirection(new T.Vector3().fromArray(dir,(seen-1)*3).sub(mark.position).normalize());
+ mesh.visible=solid;cloud.visible=!solid;
+ pg.setDrawRange(0,source.offsets[seen-1]);
  pressed(solid,track);
- el('count').textContent=seen+' / 449 RGB-D frames';el('pos').value=seen;
- el('stamp').textContent=source.time[seen-1].toFixed(1)+' s · '+(solid?'Fused surface':source.offsets[seen-1].toLocaleString('en-US')+' points');draw()
+ el('count').textContent=seen+' / '+source.offsets.length+' RGB-D views';el('pos').value=seen;
+ el('stamp').textContent=solid?'Fused surface':source.offsets[seen-1].toLocaleString('en-US')+' points';draw()
 }
 function sizeCanvas(){
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
@@ -129,7 +154,7 @@ function resize(){
 let start=null;
 function orbit(x,y){az+=x;tilt=Math.max(.08,Math.min(1.53,tilt+y));draw()}
 function magnify(q){zoom=Math.max(.61,Math.min(4.8,zoom*q));draw()}
-function reset(){az=-.505;tilt=.83;zoom=1;seen=449;solid=true;track=false;refresh()}
+function reset(){az=-76*Math.PI/180;tilt=57*Math.PI/180;zoom=1;seen=source.offsets.length;solid=true;track=false;refresh()}
 canvas.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!start)return;orbit(-(e.clientX-start[0])*.007,(e.clientY-start[1])*.006);start=[e.clientX,e.clientY]});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>start=null);
@@ -143,11 +168,11 @@ function showLive(){
    const frame=renderer.info.render;
    if(gl.isContextLost()||(!frame.triangles&&!frame.points))return showStills();
    el('pts').hidden=el('travel').hidden=false;
-   el('surface').onclick=()=>{solid=true;seen=449;refresh()};el('pts').onclick=()=>{solid=false;refresh()};el('travel').onclick=()=>{track=!track;refresh()};
+   el('surface').onclick=()=>{solid=true;seen=source.offsets.length;refresh()};el('pts').onclick=()=>{solid=false;refresh()};el('travel').onclick=()=>{track=!track;refresh()};
    viewer.className='live';resize();
  }catch{showStills()}
 }
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();start=null;showStills()});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();start=null;overlay.hidden=true;showStills()});
 canvas.addEventListener('webglcontextrestored',showLive);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas.parentNode);
 else window.addEventListener('resize',resize);

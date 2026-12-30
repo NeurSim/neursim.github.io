@@ -34,8 +34,8 @@
 <script defer="" src="config.js?v=62"></script>
 <link rel="preload" as="image" href="assets/home/scene0.webp" fetchpriority="high"/>
 <script defer="" src="assets/site.js?v=62"></script>
-<link href="assets/program/program.css?v=66" rel="stylesheet"/>
-<script defer src="assets/home/film.js?v=43"></script>
+<link href="assets/program/program.css?v=rs3-seek" rel="stylesheet"/>
+<script defer src="assets/home/film.js?v=rs3-seek"></script>
 <script defer="" src="assets/program/program.js?v=62"></script>
 <link href="assets/workshop.css?v=66" rel="stylesheet"/>
 <link href="assets/competition.css?v=66" rel="stylesheet"/>
@@ -54,7 +54,7 @@
 <button aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" id="menu" type="button">☰</button>
 </div></header>
 <main id="main"><section aria-label="Workshop introduction" class="cover premiere">
-<p class="audio16" id="film-transcript">A camera moves through a lounge. Depth measurements place each color sample in 3D. As 449 RGB-D views align, the lounge, passage and kitchen emerge in a single reconstruction. A cutaway reveals the simulated home. Sharpa North picks up a sealed cup, looks toward the passage and drives around an armchair to the coffee table. One hand steadies the cup while the other twists off the lid. The robot then tries to place the cup three times. The angles show the tilt from vertical at first contact. At 34 degrees the cup tips over. The film rewinds to the same grasp and the robot adjusts its wrist. At 18 degrees the cup rocks back upright. After a second rewind, the cup lands at 0.7 degrees and stays nearly still beside the lid. All robot movements take place in simulation.</p>
+<p class="audio16" id="film-transcript">The view pans across a sunlit living room. Argus estimates missing depth where the measured samples leave gaps. The combined depth places the color samples in 3D. As 27 RGB-D panoramas align, the lounge, passage and kitchen emerge in a single reconstruction. A cutaway reveals the simulated home. Sharpa North picks up a sealed cup, looks toward the passage and drives around an armchair to the coffee table. One hand steadies the cup while the other twists off the lid. The robot then tries to place the cup three times. The angles show the tilt from vertical at first contact. At 34 degrees the cup tips over. The film rewinds to the same grasp and the robot adjusts its wrist. At 18 degrees the cup rocks back upright. After a second rewind, the cup lands at 0.7 degrees and stays nearly still beside the lid. All robot movements take place in simulation.</p>
 <dialog aria-label="NeurSim research film" id="cinema"></dialog>
 <div class="stage-home">
 <div class="cover-width">
@@ -74,14 +74,14 @@
 <figure aria-label="From real-world capture to robot learning" class="lens" id="lens">
 <div class="projector">
 <video aria-describedby="film-transcript" aria-label="From an RGB-D scan to a simulated home. Sharpa North opens a cup and adjusts its wrist across three attempts to set it down." height="720" id="journey" loop="" muted="" playsinline="" poster="assets/home/scene0.webp" preload="none" width="1280">
-<source media="(max-width: 760px)" src="assets/home/home-small.mp4?v=43" type="video/mp4"/>
-<source src="assets/home/home.mp4?v=43" type="video/mp4"/>
+<source media="(max-width: 760px)" src="assets/home/home-small.mp4?v=rs2" type="video/mp4"/>
+<source src="assets/home/home.mp4?v=rs2" type="video/mp4"/>
 </video>
-<img alt="A recorded view of a wooden coffee table in front of a green sofa." height="720" hidden="" id="film-still" src="assets/home/scene0.webp" width="1280"/>
-<div aria-hidden="true" class="acquire15" hidden=""><span id="views15">001 / 449 frames</span><i></i></div>
+<img alt="A RealSee panorama of a sunlit living room with a stone coffee table and a dark green sofa." height="720" hidden="" id="film-still" src="assets/home/scene0.webp" width="1280"/>
+<div aria-hidden="true" class="acquire15" hidden=""><span id="views15">01 / 27 views</span><i></i></div>
 </div>
 <figcaption class="frame-copy">
-<div><span id="scene-source">ARKitScenes · 47330990</span><span class="film-actions"><a href="#topics" id="method-link">View topics <span aria-hidden="true">↘</span></a></span></div>
+<div><span id="scene-source">RealSee · Real2Sim</span><span class="film-actions"><a href="#topics" id="method-link">View topics <span aria-hidden="true">↘</span></a></span></div>
 <p id="scene-caption">The camera records color and depth in the same room.</p>
 </figcaption>
 </figure>
@@ -90,7 +90,8 @@
 <button aria-label="Pause animation" id="play-film" title="Pause animation" type="button">
 <svg aria-hidden="true" viewBox="0 0 22 22"><path d="M5.6 4h3.7v14H5.6zM12.7 4h3.7v14h-3.7z" id="hold-icon"></path><path d="M6 3.6v14.8L18.2 11Z" id="go-icon"></path></svg>
 </button>
-<div aria-label="Select a chapter" id="steps-film" role="group">
+<div aria-label="Film chapters and playback position" id="steps-film" role="group">
+<div id="film-seek" role="slider" tabindex="0" aria-label="Seek through film" aria-controls="journey" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" hidden><span aria-hidden="true"></span></div>
 <button aria-label="1. Real-world Captures" aria-pressed="true" data-scene="0" type="button"><span class="idx">01</span><span>Real-world<span class="wrap19"> Captures</span></span><small>Captures</small><b></b></button>
 <button aria-label="2. Physical Simulation" aria-pressed="false" data-scene="1" type="button"><span class="idx">02</span><span>Physical<span class="wrap19"> Simulation</span></span><small>Simulation</small><b></b></button>
 <button aria-label="3. Robot Learning" aria-pressed="false" data-scene="2" type="button"><span class="idx">03</span><span>Robot<span class="wrap19"> Learning</span></span><small>Learning</small><b></b></button>

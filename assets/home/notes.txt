@@ -5,39 +5,35 @@ Real-world Captures
 
 A scan constrains what a room looks like and where its surfaces lie. Predicting how objects in that room will move under contact requires further assumptions. The film follows one scene through both stages, then shows how the outcome of an action can inform the next attempt.
 
-The source is training sequence 47330990 from Apple ARKitScenes. We used images, mobile LiDAR depth and confidence, camera poses, calibration and furniture annotations. The recording covers a lounge, a passage, an adjoining kitchen and dining area, and part of a staircase.
+RealSee provided the apartment capture and its corresponding furnished Blender scene. The opening view is a perspective projection of a panorama from the living room. For each of the 27 panoramas, we kept all measured depths and filled gaps using Argus predictions from the same capture. We aligned these predictions to the measured depth within the estimated vertical crop and excluded uncertain edges. The filled values are estimates. We then back-projected the radial depths using the registered camera poses. The film starts in the living room for a continuous transition. The viewer follows the original capture order.
 
-We aligned and fused 449 RGB-D frames with Open3D. The interactive viewer shows depth samples and a simplified mesh from this recording, with the ceiling and near walls hidden. The cutaway on the workshop homepage shows the completed simulation.
+The interactive surface is the original textured scan, cut below the ceiling for visibility. The points sample the depth maps after completion. The line joins successive camera positions and does not represent continuous tracking. The simulation uses the aligned, furnished RealSee scene.
 
 Physical Simulation
 
-We used the colored mesh, registered depth, camera poses and reference views to model the home at metric scale. We rebuilt the kitchen window, tiled floor, seating, furniture and stairs in Blender. Several textures, including the view through the window, come from the recording. We inferred occluded geometry, small furnishings, optical properties and lighting. We chose simplified collision shapes for objects involved in the task and set the cup’s mass and friction for the demonstration.
+We cleared space on the dining table and the higher surface of the coffee table. We adapted the robot path and the arm motion to the apartment and used simplified contact geometry for the manipulation. The cup, its material properties and the robot trajectories are part of this demonstration.
 
 Sharpa North carries a sealed cup into the lounge. The simulated base follows a smooth path. Each wheel steers and turns according to the velocity at its point of contact with the floor. The head looks into each turn, then turns back toward the work surface. We maintained the grasp relative to the moving robot and tested the carry motion separately in MuJoCo.
 
-One hand holds the cup while the other turns the lid. The model combines finger contacts and gravity with a simplified four-start screw mechanism. After about a quarter turn, the lid leaves the guide and the two objects move independently. We rendered the simulated motion with Blender Cycles.
+One hand holds the cup while the other turns the lid. The model combines finger contacts and gravity with a simplified four-start screw mechanism. After about a quarter turn, the lid leaves the guide and the two objects move independently. We rendered the interior from multiple viewpoints in Blender Cycles. The moving camera uses the furnished 3D scene and depth maps to align those views with the robot and cup.
 
 Robot Learning
 
 The placement trials illustrate a local adjustment to an action. Each trial starts with the same grasp above the table. The cup, table, finger commands and timing of the thumb remain fixed. We change the wrist angle around the intended center of the cup and adjust the wrist position to account for the tilt. Gravity and contact determine whether the cup tips, rocks or settles. We did not prescribe the cup’s motion after release.
 
-The dotted line marks the projected vertical. The angles on screen measure the three-dimensional tilt of the cup at first contact with the table. We started with wrist offsets of 34° and 18°, measured the resulting inclinations and used the local slope to estimate the offset for a vertical landing. We rounded that offset to a whole degree. The three measured contact angles were 34.0°, 17.9° and 0.68°. We had previously tuned the nominal release in this setup.
+The dotted line marks the projected vertical. The angles on screen measure the three-dimensional tilt of the cup at first contact with the table. The three measured contact angles on the new table were approximately 33.9°, 17.9° and 0.67°. The demonstration reuses the previously tuned nominal release.
 
-The contact shots share a viewpoint and include half-speed playback. Each 0.4-second rewind returns the viewer to the initial grasp. All three trials run forward in MuJoCo. They illustrate action refinement in a single simulated setting. Establishing generalization would require separate tests on new objects, tasks and real hardware.
+All three trials use the same camera position at contact. Playback slows as the cup meets the table. Each rewind lasts 0.425 seconds and returns to the same grasp above the table. All three trials run forward in MuJoCo. They illustrate action refinement in a single simulated setting. Establishing generalization would require separate tests on new objects, tasks and real hardware.
 
 Sources and credits
 
-Apple ARKitScenes, Baruch et al., NeurIPS Datasets and Benchmarks, 2021.
-Copyright (C) 2021 Apple Inc. All Rights Reserved.
-https://github.com/apple-aiml-research/ARKitScenes
-See applelic.md for the license and notices.
+RealSee · Real2Sim. Panoramas, depth, camera poses, textured scan and furnished scene supplied by RealSee for this local preview.
 
 Sharpa North D01-W HA1.2 and Wave hands. Copyright 2025 Sharpa Group.
 https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01
 The project converts the supplied USD visual meshes and materials for Blender, adapts the MuJoCo collision model for two hands and adds a tumbler, a threaded lid and original trajectories. See Sharpa-LICENSE.txt, Sharpa-NOTICE.txt and Apache-2.0.txt.
 
-Open3D, MuJoCo, Blender, Three.js and DM Sans
-https://www.open3d.org/
+MuJoCo, Blender, Three.js and DM Sans
 https://mujoco.org/
 https://www.blender.org/
 https://threejs.org/

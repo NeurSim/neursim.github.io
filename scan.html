@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Inspect the RGB-D scan · NeurSim 2027</title><meta content="Explore how 449 RGB-D frames from a single walkthrough constrain the 3D geometry of the scene in the NeurSim film." name="description"/>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Inspect the RGB-D scan · NeurSim 2027</title><meta content="Explore how 27 RGB-D panoramas captured by RealSee constrain the 3D geometry of the scene in the NeurSim film." name="description"/>
 <!-- NeurSim sharing -->
 <meta property="og:url" content="https://neursim.github.io/scan.html"/>
 <link rel="canonical" href="https://neursim.github.io/scan.html"/>
@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="NeurSim 2027"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:title" content="Inspect the RGB-D scan · NeurSim 2027"/>
-<meta property="og:description" content="Explore how 449 RGB-D frames from a single walkthrough constrain the 3D geometry of the scene in the NeurSim film."/>
+<meta property="og:description" content="Explore how 27 RGB-D panoramas captured by RealSee constrain the 3D geometry of the scene in the NeurSim film."/>
 <meta property="og:image" content="https://neursim.github.io/assets/neursim-2027.jpg"/>
 <meta property="og:image:type" content="image/jpeg"/>
 <meta property="og:image:width" content="1200"/>
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="NeurSim at CVPR 2027 · Neural Simulation from Real-World Captures for Embodied AI"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Inspect the RGB-D scan · NeurSim 2027"/>
-<meta name="twitter:description" content="Explore how 449 RGB-D frames from a single walkthrough constrain the 3D geometry of the scene in the NeurSim film."/>
+<meta name="twitter:description" content="Explore how 27 RGB-D panoramas captured by RealSee constrain the 3D geometry of the scene in the NeurSim film."/>
 <meta name="twitter:image" content="https://neursim.github.io/assets/neursim-2027.jpg"/>
 <meta name="twitter:image:alt" content="NeurSim at CVPR 2027 · Neural Simulation from Real-World Captures for Embodied AI"/>
 <!-- /NeurSim sharing -->
@@ -73,26 +73,26 @@ input[type=range]{min-height:32px;margin:4px 0}
 }
 header a:first-child{gap:6px;white-space:nowrap}header a:first-child span{color:var(--accent-light);font-size:.69em;font-weight:610;letter-spacing:-.03em;margin-top:4px}
 </style>
-<script defer src="assets/home/orbit.js?v=67"></script></head>
+<script defer src="assets/home/orbit.js?v=rs2"></script></head>
 <body>
 <header><a href="index.html">NeurSim <span>2027</span></a><a href="index.html#overview">← Back to workshop</a></header>
-<main id="viewer"><section><h1 class="label">ARKitScenes   /   47330990</h1>
-<div aria-label="Display mode" class="modes" role="group"><button aria-pressed="false" id="pts">Depth points</button><button aria-pressed="true" id="surface">Fused surface</button><button aria-pressed="false" id="travel">Camera path</button></div></section>
+<main id="viewer"><section><h1 class="label">RealSee   /   Real2Sim</h1>
+<div aria-label="Display mode" class="modes" role="group"><button aria-pressed="false" id="pts">Depth points</button><button aria-pressed="true" id="surface">Fused surface</button><button aria-pressed="false" id="travel" title="Connect camera positions in capture order">Capture order</button></div></section>
 <div class="stage">
 <div class="preview">
 <picture id="still-surface">
 <source type="image/webp" srcset="assets/home/scan-surface.webp"/>
-<img alt="Fused RGB-D scan of the lounge, kitchen and stairs." width="792" height="680" fetchpriority="high" src="assets/home/scan-surface.png"/>
+<img alt="Textured RealSee scan of the living room, kitchen and adjoining bedrooms." width="1440" height="1152" fetchpriority="high" src="assets/home/scan-surface.png"/>
 </picture>
-<img hidden id="still-depth" alt="Depth samples from the 449 RGB-D frames." data-src="assets/home/scan-depth.webp"/>
-<img hidden id="still-path" alt="The camera path from the blue start point to the orange end point." data-src="assets/home/scan-path.svg"/>
+<img hidden id="still-depth" alt="Depth samples from 27 panoramas with gaps filled using Argus." data-src="assets/home/scan-depth.webp"/>
+<img hidden id="still-path" alt="The 27 camera positions in capture order, from the blue start point to the orange end point." data-src="assets/home/scan-path.svg"/>
 </div>
-<canvas aria-label="3D reconstruction of a lounge, kitchen and stairs. Drag to rotate, use the arrow keys or press Home to reset." id="scan" tabindex="0"></canvas>
+<canvas aria-label="3D reconstruction of a furnished apartment captured by RealSee. Drag to rotate, use the arrow keys or press Home to reset." id="scan" tabindex="0"></canvas>
 </div>
-<div class="readout preview-bar"><span>449 RGB-D frames · 89.6 s</span><span id="status" role="status">Static preview</span></div>
+<div class="readout preview-bar"><span>27 RGB-D panoramas</span><span id="status" role="status">Static preview</span></div>
 <div class="meter">
-<div class="readout"><span id="count">449 / 449 RGB-D frames</span><span id="stamp"></span></div>
-<input aria-label="Recorded frame count" id="pos" max="449" min="1" type="range" value="449"/>
+<div class="readout"><span id="count">27 / 27 RGB-D views</span><span id="stamp"></span></div>
+<input aria-label="Number of panoramic views" id="pos" max="27" min="1" type="range" value="27"/>
 <div class="readout"><p id="tip">Drag to rotate. Move the slider to see how each view adds depth samples to the scene.</p><div class="zoom"><button aria-label="Zoom out" id="minus">−</button><button aria-label="Zoom in" id="plus">+</button><button id="reset">Reset</button></div></div>
 </div></main>
 </body></html>

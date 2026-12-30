@@ -42,6 +42,42 @@
  #cinema .projector{max-width:calc((100dvh - 61px)*16/9)}
 }
 
+/* One continuous seek target across the three chapter rails. */
+#steps-film{position:relative}
+#steps-film.seekable button b{overflow:visible}
+#steps-film.seekable button b:after{border-radius:inherit}
+#steps-film.seekable button[aria-pressed=true] b:before{
+ content:"";position:absolute;z-index:1;top:50%;left:calc(100% * var(--done,0));transform:translate(-50%,-50%);
+ width:8px;height:8px;border-radius:50%;background:var(--highlight);box-shadow:0 0 0 1px #06132355
+}
+#film-seek{
+ position:absolute;z-index:2;inset:auto 0 -11px;height:29px;touch-action:none;
+ cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent
+}
+#film-seek:focus-visible{outline:2px solid var(--highlight);outline-offset:2px;border-radius:4px}
+#film-seek span{
+ position:absolute;bottom:calc(100% + 32px);left:clamp(32px,var(--cursor,50%),100% - 32px);
+ transform:translateX(-50%);display:none;pointer-events:none;white-space:nowrap;
+ background:#091829f2;border:1px solid #ffffff45;border-radius:6px;padding:4px 8px;
+ color:white;font:550 13px/1.35 var(--mono);font-variant-numeric:tabular-nums
+}
+#film-seek.preview span{display:block}
+#film-seek.preview:after{
+ content:"";position:absolute;left:var(--cursor);bottom:15px;transform:translate(-50%,50%);
+ width:9px;height:9px;background:#fff;border:1px solid #385679;border-radius:50%;pointer-events:none
+}
+#film-seek.dragging{cursor:grabbing}
+@media(max-width:680px){
+ #film-seek{height:30px;bottom:-13px}
+ #film-seek.preview:after{bottom:17px}
+ #film-seek span{bottom:calc(100% + 39px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #cinema #film-seek{height:22px;bottom:-7px}
+ #cinema #film-seek.preview:after{bottom:11px}
+ #cinema #film-seek span{bottom:calc(100% + 27px)}
+}
+
 /* Workshop overview and discussion guide */
 :root{--lake:var(--accent);--lake-dark:var(--accent-hover)}
 .quicklinks,.topic-head,.tip-line,.agenda-tabs,.who,.cal,.save,.deadline20{display:flex;align-items:center}
