@@ -14,6 +14,7 @@ Yilun Du,SyncWorld: Visual Calibration Enables World Models as Zero-Shot Simulat
 Yilun Du,Hydra-0: Action Flow for Generalist World Modeling and Control,2026-08-18,Representing robot actions as pixel motion,https://arxiv.org/abs/2608.18077,
 Yilun Du,World Action Planner: Generalizable Robot Decision-Making with Action-Conditioned World Models,2026-07-30,Finding executable plans by simulating candidate actions,https://arxiv.org/abs/2607.27599,
 Yilun Du,Structured 4D Latent Predictive Model for Robot Planning,2026-07-01,Planning from predictions of how 3D scenes evolve,https://arxiv.org/abs/2607.01166,
+RealSee,PanoFix: Scaffold-Conditioned Restoration for Poisson-Rendered Panoramas,2026-12-28,Restoring rendered panoramas using a nearby reference view,https://arxiv.org/abs/2612.44574,https://pano-fix-paper.realsee.ai/
 RealSee,Argus: Metric Panoramic 3D Reconstruction for Indoor Scenes,2026-06-29,Metric 3D reconstruction from sparse indoor panoramas,https://arxiv.org/abs/2606.30047,https://dataset.realsee.ai/
 RealSee,EDM: Efficient Deep Feature Matching,2025-03-07,Matching image features across views with subpixel precision,https://arxiv.org/abs/2503.05122,
 RealSee,Parsing Line Segments of Floor Plan Images Using Graph Neural Networks,2023-03-07,"Extracting walls, doors and windows from floor plans",https://arxiv.org/abs/2303.03851,
