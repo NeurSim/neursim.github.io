@@ -1,9 +1,58 @@
 (()=>{
-const el=s=>document.getElementById(s),canvas=el('scan'),status=el('status'),source=window.Scene17;
-if(!source||!window.THREE){status.textContent="The scan files are unavailable.";return}
-let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true})}
-catch{status.textContent="This view requires WebGL. Return to the camera views for stills.";return}
+const el=s=>document.getElementById(s),canvas=el('scan'),status=el('status'),viewer=el('viewer');
+const surface=el('still-surface'),depth=el('still-depth'),route=el('still-path');
+const poster=surface.querySelector('img');
+// Allow the PNG to load if a browser selected WebP but couldn't fetch or decode it.
+poster.onerror=()=>surface.querySelector('source')?.remove();
+if(poster.complete&&!poster.naturalWidth)poster.onerror();
+
+function pressed(solid,track){
+ el('surface').setAttribute('aria-pressed',solid);el('pts').setAttribute('aria-pressed',!solid);el('travel').setAttribute('aria-pressed',track);
+}
+
+// Keep the fused scan on screen while either optional layer loads.
+function showStills(){
+ viewer.className='stills';
+ let points=false,travel=false;
+ function update(){
+   if(viewer.className!=='stills')return;
+   const hasDepth=points&&depth.naturalWidth>0;
+   surface.hidden=hasDepth;depth.hidden=!hasDepth;
+   route.hidden=!(travel&&route.naturalWidth);
+   pressed(!points,travel);
+   status.textContent=(points&&!hasDepth)||(travel&&route.hidden)?'Loading preview…':'Static preview';
+ }
+ depth.onload=route.onload=update;
+ depth.onerror=()=>{points=false;if(viewer.className==='stills')el('pts').hidden=true;update()};
+ route.onerror=()=>{travel=false;if(viewer.className==='stills')el('travel').hidden=true;update()};
+ el('surface').onclick=()=>{points=false;update()};
+ el('pts').onclick=()=>{points=true;if(!depth.src)depth.src=depth.dataset.src;update()};
+ el('travel').onclick=()=>{travel=!travel;if(!route.src)route.src=route.dataset.src;update()};
+ update();
+}
+
+function loadScript(src){
+ return new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src=src;script.onload=resolve;script.onerror=reject;
+   document.head.appendChild(script);
+ });
+}
+
+async function loadViewer(){
+ // Probe the actual canvas before downloading Three.js and the scan data.
+ const options={alpha:true,antialias:true};
+ const gl2=canvas.getContext('webgl2',options);
+ const gl=gl2||canvas.getContext('webgl',options);
+ if(!gl||(!gl2&&!gl.getExtension('OES_element_index_uint')))return showStills();
+ status.textContent='Loading 3D view…';
+ await Promise.all([loadScript('assets/three-r160.min.js'),loadScript('assets/home/scan.js?v=43')]);
+ if(!window.THREE||!window.Scene17||gl.isContextLost())return showStills();
+ const renderer=new THREE.WebGLRenderer({canvas,context:gl,...options});
+ initViewer(window.Scene17,renderer,gl);
+}
+
+function initViewer(source,renderer,gl){
 const T=THREE,scene=new T.Scene,camera=new T.PerspectiveCamera(34,1,.055,110);
 camera.up.set(0,0,1); renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
 function decode(data){
@@ -54,6 +103,7 @@ for(const key of ["v","p","c","rgb","faces","view","path"])delete source[key];
 let az=-.505,tilt=.83,zoom=1,seen=449,solid=true,track=false;
 const center=new T.Vector3(-.68,1.62,.55);
 function draw(){
+ if(gl.isContextLost())return;
  const aspect=camera.aspect;
  
  const distance=Math.max(10.7/aspect/.60,16.36)/zoom;
@@ -64,13 +114,17 @@ function refresh(){
  pg.setDrawRange(0,source.offsets[seen-1]);path.setDrawRange(0,seen);
  mark.position.fromArray(path.getAttribute('position').array,(seen-1)*3);
  arrow.position.copy(mark.position);arrow.setDirection(new T.Vector3().fromArray(dir,(seen-1)*3).sub(mark.position).normalize());
- el('surface').setAttribute('aria-pressed',solid);el('pts').setAttribute('aria-pressed',!solid);el('travel').setAttribute('aria-pressed',track);
+ pressed(solid,track);
  el('count').textContent=seen+' / 449 RGB-D frames';el('pos').value=seen;
  el('stamp').textContent=source.time[seen-1].toFixed(1)+' s · '+(solid?'Fused surface':source.offsets[seen-1].toLocaleString('en-US')+' points');draw()
 }
-function resize(){
+function sizeCanvas(){
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
- camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()
+ camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+}
+function resize(){
+ if(viewer.className!=='live'||gl.isContextLost())return;
+ sizeCanvas();draw()
 }
 let start=null;
 function orbit(x,y){az+=x;tilt=Math.max(.08,Math.min(1.53,tilt+y));draw()}
@@ -82,7 +136,22 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.add
 canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-.001*e.deltaY))},{passive:false});
 canvas.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home'].includes(e.key))e.preventDefault();const q={ArrowUp:[0,.09],ArrowDown:[0,-.09],ArrowLeft:[.11,0],ArrowRight:[-.11,0]}[e.key];if(q){e.preventDefault();orbit(...q)}if(e.key==='Home'){e.preventDefault();reset()}});
 el('minus').onclick=()=>magnify(1/1.24);el('plus').onclick=()=>magnify(1.24);el('reset').onclick=reset;
-el('surface').onclick=()=>{solid=true;seen=449;refresh()};el('pts').onclick=()=>{solid=false;refresh()};el('travel').onclick=()=>{track=!track;refresh()};
 el('pos').oninput=e=>{solid=false;seen=Number(e.target.value);track=true;refresh()};
-new ResizeObserver(resize).observe(canvas.parentNode);refresh();resize();status.hidden=true;
+function showLive(){
+ try{
+   sizeCanvas();refresh();
+   const frame=renderer.info.render;
+   if(gl.isContextLost()||(!frame.triangles&&!frame.points))return showStills();
+   el('pts').hidden=el('travel').hidden=false;
+   el('surface').onclick=()=>{solid=true;seen=449;refresh()};el('pts').onclick=()=>{solid=false;refresh()};el('travel').onclick=()=>{track=!track;refresh()};
+   viewer.className='live';resize();
+ }catch{showStills()}
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();start=null;showStills()});
+canvas.addEventListener('webglcontextrestored',showLive);
+if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas.parentNode);
+else window.addEventListener('resize',resize);
+showLive();
+}
+loadViewer().catch(showStills);
 })();
