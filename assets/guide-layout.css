@@ -1,0 +1,184 @@
+/* One comparison table for the track guide, submissions and standings. */
+.guidepage .handbook {
+  --guide-bar:52px;
+  --gap:clamp(16px,2.8vw,38px);
+}
+.guide-intro {padding:clamp(28px,3.3vw,48px) 0 14px}
+.guide-meta,.section-links {display:flex; align-items:center; flex-wrap:wrap}
+.guide-intro h1 {font-size:clamp(32px,3.2vw,43px); letter-spacing:-.043em}
+.guide-return a {font-size:15px; display:inline-flex; gap:6px; align-items:center; min-height:42px}
+.guide-meta {gap:0 24px; margin-top:8px}
+.guide-meta a {color:var(--mid-ink); font-size:15.5px; line-height:1.5; padding:4px 0; font-weight:490}
+.guide-meta a+a {display:inline-flex; align-items:center; gap:24px}
+.guide-meta a+a::before {content:""; width:1px; height:1em; background:var(--rule)}
+.guide-meta a:hover {color:var(--tone)}
+.guidepage .jump-band {box-shadow:none}
+.section-links {gap:clamp(22px,3.2vw,46px); height:var(--guide-bar); flex-wrap:nowrap; border-bottom:1px solid var(--rule)}
+.section-links a {display:block; line-height:calc(var(--guide-bar) - 2px); font-size:16px; font-weight:560; white-space:nowrap; color:var(--mid-ink); border-bottom:2px solid transparent}
+.section-links a:is(:hover,[aria-current]) {text-decoration:none; color:var(--tone); border-color:currentColor}
+.section-links a:focus-visible {outline-offset:-2px}
+.guidepage .guide-body>.guide-view {padding:26px 0 0; min-width:0}
+.guidepage .guide-body>.guide-view+.guide-view {padding-top:var(--pad);margin-top:var(--pad)}
+.guidepage .guide-body #compare {scroll-margin-top:calc(var(--guide-bar) + 210px)}
+.guide-view h2:not(.visually) {font-size:clamp(23px,2.1vw,29px)}
+.guide-return {margin-block:24px 32px}
+.guide-return a {color:var(--secondary); font-weight:510}
+.guidepage .track-hint {margin-bottom:20px}
+.ranking-table {width:100%; border-collapse:collapse; table-layout:fixed; line-height:1.45; text-align:left}
+.ranking-table :is(th,td) {padding:17px var(--cell); vertical-align:middle; text-align:left; border-bottom:1px solid var(--rule)}
+.ranking-table thead th {background:var(--soft); color:var(--secondary); font-size:14px; font-weight:580; padding-block:12px}
+.ranking-table thead th:first-child {width:36%}
+.ranking-table thead th:nth-child(2) {width:31%}
+.ranking-table tbody tr {position:relative; scroll-margin-top:max(var(--guide-bar),calc(100vh - var(--header-size) - 150px))}
+.ranking-table.has-entries tbody tr {scroll-margin-top:max(var(--guide-bar),calc(100vh - var(--header-size) - 240px))}
+.ranking-table tbody tr:target {background:var(--wash);box-shadow:inset 3px 0 var(--tone)}
+.comparison-table tbody tr:is(:hover,:focus-within) {background:var(--soft)}
+.comparison-table tbody tr:is(:hover,:focus-within) strong {color:var(--tone)}
+.comparison-table a.spec-topic {display:block; letter-spacing:0; text-decoration:none}
+.comparison-table a.spec-topic::after {position:absolute;inset:0;content:""}
+.comparison-table .spec-topic .jump-arrow {position:absolute; top:50%; right:var(--cell); transform:translateY(-50%); color:var(--tone); font-size:21px; line-height:1; margin:0}
+.spec-topic strong {display:block; color:var(--ink); font-size:19px; font-weight:635; line-height:1.32; letter-spacing:-.02em}
+.spec-topic>span {display:block; color:var(--mid-ink); margin-top:4px; font-size:15.5px; font-weight:450}
+.spec-field {font-variant-numeric:tabular-nums; font-size:16px; font-weight:540}
+.spec-field small {display:block; color:var(--secondary); font-size:14px; font-weight:440; margin-top:4px; line-height:1.45}
+.spec-field .field-name {display:none}
+.guidepage .overview-note {padding:15px 0 0; gap:2px 19px}
+.guidepage .overview-note p {max-width:none; font-size:14.5px}
+
+/* The optional final column is separate from the link to the task description. */
+.ranking-table tbody .entry-column {position:relative; z-index:1; font-size:15px; overflow-wrap:anywhere}
+.entry-column .board-action {display:block; width:fit-content; padding-block:6px; line-height:1.4}
+.entry-column .track-state {display:block; color:var(--mid-ink); font-weight:510}
+.entry-column .track-notice {font-size:14px; margin-top:4px}
+@media(min-width:761px) {
+  .comparison-table:not(.has-entries) tbody td:nth-child(3) {padding-right:calc(var(--cell) + 28px)}
+  .has-entries thead th:first-child {width:28%}
+  .has-entries thead th:nth-child(2) {width:24%}
+  .has-entries thead th:nth-child(3) {width:24%}
+  .comparison-table.has-entries a.spec-topic::after {right:24%}
+  .has-entries .spec-topic .jump-arrow {display:none}
+  .has-entries .spec-topic strong::after {content:' ↓'; font-size:16px; color:var(--tone); font-weight:480}
+  .ranking-table.has-entries tbody .entry-column {padding-block:10px}
+}
+
+/* The main chapters are always in the normal document flow, including without JS. */
+.track-chapter {scroll-margin-top:var(--guide-bar); padding-top:clamp(26px,3vw,38px)}
+.track-chapter+.track-chapter {border-top:1px solid var(--rule); margin-top:clamp(22px,2.4vw,32px)}
+.track-chapter>h3 {display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 18px; font-size:clamp(23px,2.1vw,29px); letter-spacing:-.037em}
+.track-chapter>h3 span {font-size:18px; line-height:1.35; color:var(--mid-ink); font-weight:540; letter-spacing:-.015em}
+.spec-detail {display:grid; grid-template-columns:minmax(0,46%) minmax(0,1fr); gap:19px var(--gap); padding-top:10px}
+.spec-detail .task-sentence {grid-column:1/-1; margin:0; font-size:var(--read-type); font-weight:450; line-height:1.5; color:var(--mid-ink); letter-spacing:0}
+.spec-detail .track-demo {margin-bottom:12px}
+.spec-detail .demo-player:not(.is-full) {border-radius:6px}
+.spec-detail .track-links,.spec-detail .live-kit .resources {flex-direction:row; align-items:baseline; margin:3px 0 0; gap:1px 22px}
+.spec-detail .track-links a,.spec-detail .live-kit a {font-size:15px; padding-block:6px}
+.spec-detail .live-kit {margin-top:7px}
+.spec-info .spec-list {border-top:0}
+.spec-info .spec-list>div {padding-block:12px; grid-template-columns:96px minmax(0,1fr); column-gap:12px}
+.spec-info .spec-list>div:first-child {padding-top:0}
+.spec-info .spec-list>div:last-child {border-bottom:0; padding-bottom:0}
+.spec-info :is(dt,dd) {font-size:15.5px; line-height:1.5}
+.spec-methods {grid-column:1/-1; border-top:1px solid var(--rule)}
+.spec-methods .manual-more:last-child {border-bottom:0}
+.spec-methods .manual-more:last-child summary {padding-bottom:4px}
+.spec-methods .manual-more[open]:last-child summary {padding-bottom:15px}
+.guidepage .manual-more:not([open])>summary:after {content:"+"}
+.guidepage .manual-more[open]>summary:after {content:"−"}
+.guidepage .manual-more .method {margin-bottom:10px}
+.guidepage .manual-more .method>:is(p,ol,ul,pre) {max-width:86ch}
+.guidepage .source-row,.guidepage .rule-list>div {grid-template-columns:21% minmax(0,1fr); gap:var(--gap)}
+.guidepage .dataset-example .example-source {margin:15px 0 23px; gap:4%}
+.dataset-example {scroll-margin-top:var(--guide-bar)}
+.dataset-example .example-source h3 {font-size:21px}
+.guidepage .subnote {margin:10px 0 16px; font-size:15px}
+.guidepage .manual-end {margin:17px 0 0}
+.guidepage .guide-view>div.section-line {align-items:baseline}
+/* Avoid triggering each video along the way when jumping across the long guide. */
+html.nav-ready:has(.guide-body) {scroll-behavior:auto}
+@media(min-width:951px) and (max-width:1100px){
+  .spec-detail {grid-template-columns:minmax(0,43%) minmax(0,1fr)}
+  .spec-info .spec-list:not(.date-list)>div {grid-template-columns:86px minmax(0,1fr)}
+}
+@media(max-width:950px) {
+  .guidepage .handbook {--gap:20px}
+  .spec-detail {display:block}
+  .spec-detail .task-sentence {margin-bottom:15px}
+  .demo-and-links {max-width:680px; margin-inline:auto}
+  .spec-info .spec-list {margin-block:16px; border-top:1px solid var(--rule)}
+  .spec-info .spec-list>div:first-child {padding-top:13px}
+  .spec-topic>span,.spec-field {font-size:15px}
+  .spec-field small {font-size:14px}
+}
+@media(max-width:760px) {
+  .guidepage .handbook {--guide-bar:48px}
+  .guidepage .guide-body>.guide-view {padding-top:20px}
+  .guidepage .track-hint {margin-bottom:15px}
+  .section-links {gap:23px}
+  .section-links a {font-size:15px}
+  .guide-meta {gap:0 16px}
+  .guide-meta a {font-size:15px}
+  .guide-meta a+a {gap:16px}
+  .ranking-table,.ranking-table tbody {display:block}
+  .ranking-table thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .ranking-table tbody {border-top:1px solid var(--rule)}
+  .ranking-table tbody tr {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; border-bottom:1px solid var(--rule); padding:16px 8px}
+  .ranking-table tbody tr>:is(th,td) {padding:0; border:0}
+  .ranking-table tbody th {grid-column:1/-1}
+  .ranking-table tbody tr:target {box-shadow:none}
+  .ranking-table tbody .entry-column {grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:3px 20px; margin-top:5px}
+  .entry-column .track-notice {width:100%; margin:0}
+  .entry-column .board-action {min-height:36px; display:inline-flex; align-items:center}
+  .comparison-table tbody th {padding-right:25px}
+  .spec-topic,.comparison-table a.spec-topic {display:flex; flex-wrap:wrap; gap:3px 15px; align-items:baseline; margin-bottom:4px}
+  .spec-topic>span {margin-top:0}
+  .comparison-table .spec-topic .jump-arrow {top:17px; transform:none}
+  .spec-field {display:grid; grid-column:1/-1; grid-template-columns:96px 1fr; column-gap:10px}
+  .spec-field .field-name {display:block; font-size:14px; font-weight:450; color:var(--secondary)}
+  .spec-field small {display:inline; margin-left:10px}
+  .spec-info :is(dt,dd) {font-size:15px}
+  .guidepage .dataset-example .example-source {gap:17px}
+}
+@media(max-width:600px){
+  .guide-meta {display:block; margin-top:4px}
+  .guide-meta a {display:block; padding-block:2px; font-size:14.5px}
+  .guide-meta a+a::before {display:none}
+  .guide-intro h1 {font-size:clamp(26px,6.9vw,32px)}
+  .guide-intro {padding-block:18px 12px}
+  .section-links {gap:0; justify-content:space-between}
+  .section-links a {font-size:14.5px}
+  .guidepage .track-hint {font-size:15px}
+  .ranking-table tbody tr {padding:13px 4px; row-gap:3px}
+  .comparison-table .spec-topic .jump-arrow {top:14px; right:4px}
+  .spec-topic,.comparison-table a.spec-topic {display:block; margin-bottom:3px}
+  .spec-topic>span {margin-top:3px; font-size:15.5px}
+  .spec-topic strong {font-size:18px}
+  .spec-field {grid-template-columns:78px minmax(0,1fr); gap:8px}
+  .spec-field small {display:block; margin:1px 0 0}
+  .track-chapter>h3 {display:block}
+  .track-chapter>h3 span {display:block; margin-top:4px; font-size:16px}
+  .spec-detail .task-sentence {font-size:16px}
+  .spec-detail .track-links {gap:0 15px}
+  .spec-detail .track-links a {font-size:14px}
+  .guidepage .overview-note p {font-size:14px}
+  .guide-return {margin-block:15px 24px}
+}
+@media(max-width:569px){
+  .section-links a:not(:first-child) span {display:none}
+  .section-links a {font-size:15px}
+  .section-links a:nth-child(3) {text-transform:capitalize}
+}
+@media(max-width:360px){
+  .section-links a {font-size:14px}
+  .spec-field {grid-template-columns:69px minmax(0,1fr)}
+}
+@media(max-height:470px){
+  .track-chapter,.dataset-example {scroll-margin-top:0}
+}
+@media print {
+  .guide-return,.comparison-table .spec-topic .jump-arrow {display:none}
+  .track-chapter>h3 {break-after:avoid}
+  .ranking-table tr {break-inside:avoid}
+  .spec-detail {display:block}
+  .guide-intro {padding:0}
+  .guidepage .track-demo {max-width:108mm}
+}

@@ -1,0 +1,49 @@
+/* Navigation and typography for the workshop, competition guide and standings. */
+body:is(.home,.subpage) {
+  --paper:#fff; --ink:#14273a; --mid-ink:#34495a; --secondary:#516679; --rule:#dce3e8;
+  --tone:var(--accent); --wash:var(--accent-wash); --soft:#f5f7f9; --lake:var(--tone); --hair:var(--rule);
+  --read-width: min(1120px, 91%); --pad:clamp(34px,4vw,57px);
+  --read-type:clamp(16px,1.22vw,17px); --heading:clamp(28px,2.48vw,36px);
+  --side:clamp(160px,19vw,234px); --space:clamp(20px,3.75vw,56px);
+  background:var(--paper);
+}
+:is(.home,.subpage) header,:is(.home,.subpage) header #nav {background:#fff;border-color:var(--rule);color:var(--ink)}
+:is(.home,.subpage) header .brand,:is(.home,.subpage) .head nav a,:is(.home,.subpage) header .leader-link,:is(.home,.subpage) header #menu{color:var(--ink)}
+:is(.home,.subpage) header .brand span,:is(.home,.subpage) .head .leader-link span,:is(.home,.subpage) .head a:hover,:is(.home,.subpage) .head #nav a[aria-current]{color:var(--tone)}
+:is(.home,.subpage) .head #nav a[aria-current]:after{background:var(--tone)}
+:is(.home,.subpage) .head .leader-link{border:0;border-radius:0;padding-inline:0;font-size:14px;gap:6px;flex-shrink:0}
+:is(.home,.subpage) .dates-mobile,:is(.home,.subpage) #nav .conference-mobile{display:none}
+:is(.home,.subpage) header .wrap,:is(.home,.subpage) main>.wrap,:is(.home,.subpage) main :is(#schedule,#challenges,#organizers)>.wrap,:is(.home,.subpage) footer>.wrap{width:var(--read-width)}
+@media(min-width:1051px){
+  :is(.home,.subpage) .head #nav{gap:clamp(14px,1.65vw,24px)}
+  :is(.home,.subpage) .head nav a{font-size:clamp(14px,1.18vw,15.5px);font-weight:545}
+}
+@media(max-width:1050px){
+  :is(.home,.subpage) header .dates-mobile{display:flex;align-items:center;font-size:15px;min-height:44px;text-decoration:none;color:var(--tone);font-weight:640;margin-left:auto}
+  :is(.home,.subpage) .head .leader-link,:is(.home,.subpage) #nav a[href$="#dates"]{display:none}
+  :is(.home,.subpage) #nav .conference-mobile{display:flex;gap:6px}
+  :is(.home,.subpage) .head #nav a[aria-current]{background:var(--wash)}
+}
+@media(max-width:540px){
+  :is(.home,.subpage) header .dates-mobile{padding-inline:8px}
+}
+
+/* Keep global navigation identical on secondary pages. */
+:is(.home,.subpage) #menu{margin-right:0}
+.subpage {--blue:var(--tone);--edge:var(--rule);--slate:var(--mid-ink);--mute:var(--secondary);--body:var(--mid-ink)}
+.subpage .wrap {width:var(--read-width)}
+.subpage :is(a,button,summary):focus-visible {outline:2px solid var(--tone);outline-offset:3px}
+.subpage ::selection {background:var(--accent-selection);color:var(--ink)}
+.subpage footer .foot {padding-block:27px;gap:17px 30px;flex-wrap:wrap}
+.subpage .foot .brand{font-size:20px}
+.subpage .foot .brand span,.subpage footer .foot>div:last-child a{color:var(--tone)}
+.subpage .foot p{font-size:14px;color:var(--secondary);margin-top:4px}
+.subpage .foot>div:last-child{font-size:14.5px;font-weight:540;gap:8px 22px}
+@media(max-width:760px){
+ .subpage{--heading:27px;--pad:33px}
+ .subpage .foot>div:last-child{gap:7px 17px}
+}
+@media(max-width:545px){
+ .subpage{--heading:26px}
+ .subpage .foot>div:last-child a:first-child{width:100%}
+}

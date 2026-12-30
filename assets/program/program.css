@@ -1,0 +1,200 @@
+
+.premiere>.stage-home :is(.frame-copy,.acquire15,#loop-time),.premiere #film-next,#cinema #method-link{display:none}
+.premiere .transport #enlarge,.premiere .transport #play-film{
+ width:43px;height:43px;flex-shrink:0;color:#e2efff;border:1px solid #54717d;background:#ffffff0d;transition:background-color .16s
+}
+.premiere .transport :is(#enlarge,#play-film):hover{background:var(--highlight);color:#041521}
+.premiere .transport #enlarge svg{width:18px;height:18px}
+#cinema .frame-copy .film-actions{display:none}
+#cinema .frame-copy{justify-content:center}
+#cinema #loop-time{display:none}
+@media(min-width:951px){
+ .premiere>.stage-home .cover-width{--height:max(446px,min(52.8vw,calc(100svh - 166px)));grid-template-rows:auto}
+ .premiere>.stage-home .transport{padding:12px 0 23px;gap:clamp(18px,2vw,32px)}
+ .premiere>.stage-home .transport #steps-film button{font-size:clamp(15px,1.22vw,20px)}
+}
+@media(max-width:950px){
+ .premiere>.stage-home .transport{padding:13px 0 18px}
+ .premiere .transport #enlarge,.premiere .transport #play-film{width:38px;height:38px}
+ #cinema .frame-copy{min-height:84px;margin-top:4px}
+ #cinema .frame-copy>div{display:block;min-height:0}
+ #cinema .frame-copy #scene-caption{margin-top:3px;font-size:15px}
+}
+@media(max-width:680px){
+ .premiere>.stage-home .transport{padding:14px 0 20px}
+ .premiere .transport{gap:clamp(8px,2.7vw,14px)}
+ .premiere .transport #steps-film{gap:clamp(7px,2.6vw,14px)}
+ .premiere .transport #steps-film button{min-height:54px;height:auto;font-size:clamp(11.5px,3.36vw,15px);line-height:1.18;letter-spacing:-.02em;text-align:center;align-items:center;padding-bottom:12px}
+ .premiere .transport #steps-film button small{display:none}
+ .premiere .transport #steps-film button>span:not(.idx),.premiere .transport #steps-film button .wrap19{display:block}
+ .premiere .transport #enlarge,.premiere .transport #play-film{width:35px;height:35px}
+ .premiere .transport #enlarge svg{width:15px;height:15px}
+}
+@media(max-width:355px){
+ .premiere .transport #enlarge,.premiere .transport #play-film{width:31px;height:31px}
+ .premiere .transport{gap:7px}
+ .premiere .transport #steps-film{gap:6px}
+ .premiere .transport #steps-film button{font-size:11px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #cinema .frame-copy{display:none}
+ #cinema .transport #steps-film button{min-height:40px;padding-bottom:6px}
+ #cinema .projector{max-width:calc((100dvh - 61px)*16/9)}
+}
+
+/* Workshop overview and discussion guide */
+:root{--lake:var(--accent);--lake-dark:var(--accent-hover)}
+.quicklinks,.topic-head,.tip-line,.agenda-tabs,.who,.cal,.save,.deadline20{display:flex;align-items:center}
+.quicklinks{margin-top:24px;gap:8px 12px;flex-wrap:wrap;color:#759299}
+.quicklinks a,.early-poster,.cal{font-size:15px;font-weight:620;text-decoration:none;color:var(--lake)}
+.quicklinks a:hover,.early-poster:hover,.cal:hover{text-decoration:underline;text-underline-offset:4px}
+.early-poster{display:inline-block;margin-top:19px}
+.story h2{max-width:18ch}
+.workshop-topics{border-top:1px solid var(--hair);padding-block:clamp(38px,4.2vw,63px) clamp(48px,5.4vw,84px)}
+.topic-head{justify-content:space-between;gap:10px 22px;flex-wrap:wrap;margin-bottom:29px}
+.topic-head h2{font-size:clamp(32px,3.2vw,47px);letter-spacing:-.036em}
+.topic-head a{font-size:16px}
+.who img,.who .rs-avatar{display:block;object-fit:cover;object-position:50% 28%;border-radius:50%;background:#edf3fc;flex:none}
+/* Schedule */
+.program .sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.agenda-tabs{gap:18px;border-bottom:1px solid #436072}
+.agenda-tabs button{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:570;
+ line-height:1.4;min-height:42px;color:#bbd1de;padding:8px 1px;white-space:nowrap;
+ margin-bottom:-1px;border-bottom:2px solid transparent}
+.agenda-tabs button svg{height:15px;width:15px;flex:none}
+.agenda-tabs button[aria-pressed=true]{color:var(--highlight);border-color:currentColor}
+.agenda-tabs button:hover{color:white}
+#n-saved{min-width:1.2ch;text-align:center;font-variant-numeric:tabular-nums}
+#slotnote{margin:15px 0 4px}
+.tip-line{justify-content:space-between;gap:9px;min-height:27px;color:#adc4d5;font-size:14px;line-height:1.5}
+#export-times,#show-times{font-size:14px;font-weight:620;color:var(--highlight);white-space:nowrap}
+#export-times:hover,#show-times:hover{text-decoration:underline}
+.agenda20{width:100%;border-collapse:collapse;border-spacing:0;margin:28px 0 0;text-align:left;line-height:1.38;table-layout:fixed;color:#e2f0f7}
+.agenda20 th,.agenda20 td{padding:13px 15px;border-bottom:1px solid #2c4456;vertical-align:middle}
+.agenda20 thead th{font:500 12px/1.4 var(--mono);color:#abc5e4;letter-spacing:.064em;text-transform:uppercase}
+.agenda20 thead th:first-child{width:16%}
+.agenda20 thead th:nth-child(2){width:25%}
+.agenda20 thead .save-head{width:71px;text-align:center}
+.agenda20 [hidden],.program [hidden]{display:none!important}
+.agenda20 tr{scroll-margin-top:23px;transition:background .18s}
+.agenda20 .hour{font-weight:500;font-variant-numeric:tabular-nums;font-size:15px;color:#bdd3de;white-space:nowrap}
+.agenda20 tbody th{font-weight:580;font-size:16px;color:white;letter-spacing:-.012em}
+.agenda20 .subject{font-size:15px;color:#d2e2ec}
+.agenda20 a{color:inherit;text-decoration:underline;text-decoration-color:#78979f;text-underline-offset:4px}
+.agenda20 a:hover{color:var(--highlight)}
+.agenda20 :is(th,td) .who{text-decoration:none;gap:12px}
+.who img,.who .rs-avatar{width:32px;height:32px}
+
+/* Keep just the blue symbol from the footer logo inside the speaker portrait. */
+.who .rs-avatar::before{content:"";display:block;width:60%;height:100%;margin:auto;background:url(../realsee.webp) 17.874% center / auto 225% no-repeat}
+.agenda20 tr.featured{background:#153443}
+.agenda20 tr.featured th{color:var(--highlight)}
+.agenda20 tr:target{background:#194554;box-shadow:inset 3px 0 0 var(--highlight)}
+.agenda20 .talk-info{margin:0;background:none;border:none;border-radius:0}
+.agenda20 summary{border:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#f4f9fc;padding:4px 0;font-weight:485;font-size:16px;letter-spacing:-.006em;text-align:left}
+.talk-info summary:after{display:none!important}
+.talk-info summary svg{color:#92b6de;width:18px;height:18px;transition:transform .16s;flex:none}
+.talk-info[open] summary svg{transform:rotate(45deg)}
+.talk-info summary:hover,.talk-info[open] summary{color:var(--highlight)}
+.talk-info p{font-size:15px;line-height:1.55;color:#d4e4f0;max-width:63ch;padding:8px 20px 7px 0}
+.talk-info p b{font-size:13px;color:var(--highlight);margin-right:4px;white-space:nowrap}
+.agenda20 .savecell{text-align:center;padding:9px 15px}
+.agenda20 .save{color:#89aabc;width:39px;height:39px;border-radius:50%;justify-content:center;margin:auto}
+.agenda20 .save:hover,.agenda20 .save:focus-visible{color:var(--highlight);background:#234556}
+.agenda20 .save[aria-pressed=true] svg{fill:var(--accent-light);color:var(--accent-light)}
+.agenda20 .save svg{width:16px;height:17px}
+#saved-empty{padding:36px;text-align:center}#saved-empty p{color:#bed3db;margin-bottom:14px}
+#posters .buttons{margin-top:23px;gap:16px 19px}
+.deadline20{flex-wrap:wrap;margin-top:24px;gap:5px 13px}
+.deadline20 b{font-size:21px;font-weight:620;letter-spacing:-.035em;color:var(--accent-hover)}
+.deadline20 span{font:500 14px/1.6 "DM Sans",sans-serif;color:#536979}
+.cal{gap:7px;font-size:15px}
+.cal svg{width:18px;height:18px}
+#posters .cal[hidden]{display:none!important}
+@media(max-width:1090px){
+
+ .agenda20 thead th:first-child{width:145px}
+ .agenda20 thead th:nth-child(2){width:238px}
+ .agenda20 th,.agenda20 td{padding-inline:10px}
+ .agenda20 .savecell{padding-inline:3px}.agenda20 thead .save-head{width:49px}
+ .agenda20 summary{font-size:15px}
+ .agenda20 tbody th{font-size:15px}
+ .quicklinks{gap:6px 9px}.quicklinks a{font-size:14px}
+}
+@media(max-width:900px){
+
+ .agenda20 thead th:first-child{width:126px}
+ .agenda20 thead th:nth-child(2){width:197px}
+ .agenda20 .hour,.agenda20 tbody th{font-size:14px}
+ .agenda20 th,.agenda20 td{padding-inline:6px}
+ .agenda20 .subject,.agenda20 summary{font-size:14px}
+ .agenda20 :is(th,td) .who{gap:7px}
+ .who img,.who .rs-avatar{width:26px;height:26px}
+ .agenda-tabs button{min-height:40px;font-size:14px;padding:7px 1px}
+}
+@media(max-width:760px){
+ .quicklinks{margin-top:15px;gap:5px 8px}.quicklinks a{font-size:13px}
+ .early-poster{margin-top:13px;font-size:14px}
+ .story h2{max-width:22ch}
+ .workshop-topics{padding:34px 0 38px}
+ .topic-head{margin-bottom:18px}.topic-head a{font-size:14px}
+
+ .tip-line{flex-direction:column;align-items:start;margin-top:9px;font-size:13px}
+ .agenda20{margin-top:20px;display:block}
+ .agenda20 thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(100%)}
+ .agenda20 tbody{display:block}
+ .agenda20 .agenda-item{display:grid;position:relative;grid-template-columns:minmax(0,1fr) 44px;gap:4px 8px;padding:15px 12px 15px 10px;border-bottom:1px solid #314759;scroll-margin-top:13px}
+ .agenda20 tbody :is(td,th){padding:0;border:0;width:auto;text-align:left}
+ .agenda20 .hour{grid-column:1;grid-row:1;font-size:13px;letter-spacing:.018em;color:#a6c8d5}
+ .agenda20 tbody th{grid-column:1;grid-row:2;font-size:16px}
+ .agenda20 .subject{grid-column:1/-1;grid-row:3;font-size:14px;line-height:1.43}
+ .agenda20 .savecell{grid-column:2;grid-row:1/3;place-self:center;width:auto}
+ .agenda20 .save{width:40px;height:40px}
+ .who img,.who .rs-avatar{display:none}
+ .agenda20 summary{font-size:14.5px;line-height:1.4;padding:0;gap:8px;color:#cfdee9}
+ .agenda20 summary svg{margin-right:13px;width:16px}
+ .talk-info p{padding:7px 0 0;font-size:14px}
+ #posters .buttons{gap:14px 19px}
+ #posters .cal{font-size:14px}
+}
+
+@media(max-width:415px){
+ .quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+ .quicklinks span{display:none}.quicklinks a{font-size:13px;padding-right:7px;text-wrap:balance}
+}
+@media(max-width:355px){
+
+ .agenda20 .agenda-item{padding-inline:5px}
+ .quicklinks{gap:6px}.quicklinks a{padding-right:0;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .talk-info summary svg,.agenda20 tr{transition:none}
+}
+@media print{
+ .agenda-tabs,.tip-line,.agenda20 .savecell,.save-head{display:none}
+ 
+ .agenda20 th,.agenda20 td{color:#123}
+}
+
+/* Static workshop topics */
+#topics,#topics *,#topics *::before,#topics *::after{animation:none!important;transition:none!important}
+#topics .topic-head{margin-bottom:clamp(22px,2.3vw,34px)}
+#topics .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,3.6vw,52px);row-gap:14px}
+#topics .study{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;border-top:2px solid var(--lake);padding-top:17px;scroll-margin-top:24px}
+#topics .phase{display:flex;gap:11px;align-items:center;color:var(--lake);font-size:16px;font-weight:630;letter-spacing:-.015em;line-height:1.45;margin:0}
+#topics .phase span{font:600 13px/1.4 var(--mono);color:var(--accent);letter-spacing:.04em;padding-right:11px;border-right:1px solid #bfcfe7}
+#topics .study h3{font-size:clamp(22px,1.91vw,28px);font-weight:625;letter-spacing:-.033em;line-height:1.19;text-wrap:balance;margin:0}
+#topics .example{font-size:clamp(16px,1.21vw,17.5px);line-height:1.52;color:#365164;margin:0;text-wrap:pretty}
+@media(max-width:890px){
+ #topics .topic-grid{grid-template-columns:1fr;row-gap:25px}
+ #topics .study{grid-row:auto;grid-template-columns:1fr 1.25fr;grid-template-rows:auto auto;gap:8px 32px;align-items:start}
+ #topics .example{grid-row:1/3;grid-column:2}
+ #topics .study h3{font-size:24px}
+}
+@media(max-width:660px){
+ #topics .study{grid-template-columns:1fr;grid-template-rows:auto;gap:9px;padding-top:14px}
+ #topics .example{grid-area:auto}
+ #topics .topic-head a{font-size:15px}
+ #topics .phase{font-size:15px}
+}
+@media print{#topics .study{break-inside:avoid}}

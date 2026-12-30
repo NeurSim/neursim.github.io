@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Challenge guide · NeurSim at CVPR 2027</title>
+<meta content="Explore three independent NeurSim challenge tracks in 3D reconstruction, RGB-D view synthesis and Real2Sim Navigation. Find data, baselines, evaluation criteria and prizes." name="description"/>
+<meta content="#ffffff" name="theme-color"/>
+<!-- NeurSim sharing -->
+<meta property="og:url" content="https://neursim.github.io/challenges/"/>
+<link rel="canonical" href="https://neursim.github.io/challenges/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="NeurSim 2027"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="Challenge guide · NeurSim at CVPR 2027"/>
+<meta property="og:description" content="Explore three independent NeurSim challenge tracks in 3D reconstruction, RGB-D view synthesis and Real2Sim Navigation. Find data, baselines, evaluation criteria and prizes."/>
+<meta property="og:image" content="https://neursim.github.io/assets/neursim-2027.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="NeurSim at CVPR 2027 · Neural Simulation from Real-World Captures for Embodied AI"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Challenge guide · NeurSim at CVPR 2027"/>
+<meta name="twitter:description" content="Explore three independent NeurSim challenge tracks in 3D reconstruction, RGB-D view synthesis and Real2Sim Navigation. Find data, baselines, evaluation criteria and prizes."/>
+<meta name="twitter:image" content="https://neursim.github.io/assets/neursim-2027.jpg"/>
+<meta name="twitter:image:alt" content="NeurSim at CVPR 2027 · Neural Simulation from Real-World Captures for Embodied AI"/>
+<!-- /NeurSim sharing -->
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'/%3E"/>
+<link rel="apple-touch-icon" href="../assets/icon-180.png" sizes="180x180"/>
+<link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="../assets/palette.css?v=65"/>
+
+<link href="../assets/site.css?v=66" rel="stylesheet"/>
+<script defer="" src="../config.js?v=43"></script>
+<script defer="" src="../assets/site.js?v=59"></script>
+
+<link rel="stylesheet" href="../assets/reading.css?v=65"/>
+<link rel="stylesheet" href="../assets/guide.css?v=55"/>
+<link href="../assets/track-demos/demos.css?v=66" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/guide-layout.css?v=59"/>
+<script defer src="../assets/guide-sections.js?v=58"></script>
+<script defer src="../assets/track-demos/demos.js?v=52"></script>
+</head>
+<body class="subpage guidepage" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+<a class="brand" href="../index.html">NeurSim <span>2027</span></a>
+<nav aria-label="Workshop" id="nav"><a href="../index.html#dates">Dates</a><a href="../index.html#overview">Overview</a><a href="../index.html#topics">Topics</a><a href="../index.html#speakers">Speakers</a><a href="../index.html#posters">Posters</a><a aria-current="page" href="../index.html#challenges">Challenges</a><a href="../index.html#schedule">Schedule</a><a href="../index.html#organizers">Organizers</a><a class="conference-mobile" href="https://cvpr.thecvf.com/Conferences/2027">CVPR 2027 <span aria-hidden="true">↗</span></a></nav>
+<a class="dates-mobile" href="../index.html#dates">All dates</a>
+<a class="leader-link" href="https://cvpr.thecvf.com/Conferences/2027">CVPR 2027 <span aria-hidden="true">↗</span></a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" id="menu" type="button">☰</button>
+</div></header>
+<main id="main" class="handbook">
+  <div class="wrap guide-intro">
+    <h1>Challenge guide</h1>
+    <div class="guide-meta">
+      <a href="#dates" data-guide-deadline>Planned deadline · April 15, 2027 at 23:59 AoE</a>
+      <a href="#rules">US$5,000 in prizes</a>
+    </div>
+  </div>
+  <div class="jump-band">
+    <div class="wrap section-links" role="navigation" aria-label="Challenge guide">
+      <a href="#compare" aria-label="Tracks and rankings">Tracks<span> &amp; rankings</span></a>
+      <a href="#data" aria-label="Data and code">Data<span> &amp; code</span></a>
+      <a href="#dates" aria-label="Key dates"><span>Key </span>dates</a>
+      <a href="#rules" aria-label="Rules and prizes">Rules<span> &amp; prizes</span></a>
+    </div>
+  </div>
+  <div class="wrap guide-body">
+    <section class="guide-view" id="compare" aria-labelledby="compare-title">
+      <h2 class="visually" id="compare-title">Tracks and rankings</h2>
+      <p class="track-hint" id="standings-state" aria-live="polite">Leaderboards are scheduled to open on February 1, 2027.</p>
+      <table class="ranking-table comparison-table" aria-describedby="standings-state">
+        <caption class="visually">Compare ranking metrics and time limits for the three tracks</caption>
+        <thead>
+          <tr>
+            <th scope="col">Track</th>
+            <th scope="col">Ranking metric</th>
+            <th scope="col">Time limit</th>
+            <th scope="col" class="entry-column" id="entry-heading" hidden>Entries &amp; results</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="build-ranking">
+            <th scope="row"><a class="spec-topic" href="#build"><strong>Build</strong><span>Panoramic 3D reconstruction</span><span class="jump-arrow" aria-hidden="true">↓</span></a></th>
+            <td class="spec-field"><span class="field-name" aria-hidden="true">Ranking</span><span>Mean 3D distance (m)<small>Lower is better</small></span></td>
+            <td class="spec-field"><span class="field-name" aria-hidden="true">Time limit</span><span>60 min per scene</span></td>
+            <td class="entry-column" data-board="build" hidden></td>
+          </tr>
+          <tr id="observe-ranking">
+            <th scope="row"><a class="spec-topic" href="#observe"><strong>Observe</strong><span>RGB-D view synthesis</span><span class="jump-arrow" aria-hidden="true">↓</span></a></th>
+            <td class="spec-field"><span class="field-name" aria-hidden="true">Ranking</span><span>RGB PSNR (dB)<small>Higher is better after the depth check</small></span></td>
+            <td class="spec-field"><span class="field-name" aria-hidden="true">Time limit</span><span>60 min setup per scene<small>At least 10 FPS</small></span></td>
+            <td class="entry-column" data-board="observe" hidden></td>
+          </tr>
+          <tr id="act-ranking">
+            <th scope="row"><a class="spec-topic" href="#act"><strong>Act</strong><span>Real2Sim Navigation</span><span class="jump-arrow" aria-hidden="true">↓</span></a></th>
+            <td class="spec-field"><span class="field-name" aria-hidden="true">Ranking</span><span>SPL<small>Higher is better</small></span></td>
+            <td class="spec-field"><span class="field-name" aria-hidden="true">Time limit</span><span>120 s per episode</span></td>
+            <td class="entry-column" data-board="act" hidden></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="overview-note">
+        <p>Official timing uses an NVIDIA RTX 4090. Dates, data splits and file formats are provisional.</p>
+      </div>
+
+      <article class="track-chapter" id="build" aria-labelledby="build-name">
+        <h3 id="build-name">Build<span>Panoramic 3D reconstruction</span></h3>
+        <div class="spec-detail">
+          <p class="task-sentence">Reconstruct an indoor scene at its true scale from sparse RGB panoramas.</p>
+          <div class="demo-and-links">
+            <figure class="track-demo">
+          <div class="demo-player" data-track="Build" data-seconds="11">
+            <video width="1920" height="1080" muted playsinline controls preload="none"
+              poster="../assets/track-demos/build.webp" src="../assets/track-demos/build.mp4"
+              aria-label="Build demonstration" aria-describedby="build-description">
+              <a href="../assets/track-demos/build.mp4">Watch the Build demo</a>
+            </video>
+            <p class="demo-error" hidden><a href="../assets/track-demos/build.mp4">Open the Build video (MP4)</a></p>
+          </div>
+          <p id="build-description" class="visually">Three panoramic views show a living room, dining area and kitchen. The dining area unfolds into a point cloud. Three numbered markers show where the cameras were in the reconstructed space.</p>
+        </figure>
+            <div class="track-links">
+          <a class="ref" href="https://github.com/realsee-developer/Argus">Argus baseline <span aria-hidden="true">↗</span></a>
+          <a class="ref" href="https://github.com/realsee-developer/Argus/tree/main/evaluation">Evaluation code <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="live-kit" data-official="build" hidden><b>Challenge resources</b><div class="resources"></div></div>
+          </div>
+          <div class="spec-info">
+            <dl class="spec-list">
+          <div><dt>Input</dt><dd>RGB panoramas only. Camera poses and depth maps are not provided.</dd></div>
+          <div><dt>Output</dt><dd>Predict camera poses, depth maps and 3D points. Use the first camera’s coordinate frame and report distances in meters.</dd></div>
+          <div><dt>File format</dt><dd>Submit one <code>.npz</code> file per scene. Store all three arrays as <code>float32</code>.<span class="array-list"><code>poses</code> <code>depth_m</code> <code>points_m</code></span></dd></div>
+          <div><dt>Time limit <small>RTX 4090</small></dt><dd><strong>Up to 60 minutes per scene</strong> for feed-forward reconstruction.</dd></div>
+          <div><dt>Ranking</dt><dd>Mean bidirectional nearest-neighbor distance in meters. <strong>Lower is better.</strong></dd></div>
+        </dl>
+          </div>
+          <div class="spec-methods">
+            <details class="manual-more">
+          <summary>How we score reconstruction</summary>
+          <div class="method">
+            <p>For each scene, we measure how close the predicted points are to the reference surface and how much of that surface they cover.</p>
+            <ol>
+              <li>For every predicted point, find the nearest reference point and average the distances.</li>
+              <li>Repeat in the other direction, from reference points to predicted points.</li>
+              <li>Average the two distances, then average the scene scores with equal weight.</li>
+            </ol>
+            <p>We evaluate the submitted metric scale without rescaling it to match the reference. Depth and pose errors are reported separately.</p>
+          </div>
+        </details>
+          </div>
+        </div>
+      </article>
+      <article class="track-chapter" id="observe" aria-labelledby="observe-name">
+        <h3 id="observe-name">Observe<span>RGB-D view synthesis</span></h3>
+        <div class="spec-detail">
+          <p class="task-sentence">Render color and depth at new viewpoints as the camera moves through a scene.</p>
+          <div class="demo-and-links">
+            <figure class="track-demo">
+          <div class="demo-player" data-track="Observe" data-seconds="9">
+            <video width="1920" height="1080" muted playsinline controls preload="none"
+              poster="../assets/track-demos/observe.webp" src="../assets/track-demos/observe.mp4"
+              aria-label="Observe demonstration" aria-describedby="observe-description">
+              <a href="../assets/track-demos/observe.mp4">Watch the Observe demo</a>
+            </video>
+            <p class="demo-error" hidden><a href="../assets/track-demos/observe.mp4">Open the Observe video (MP4)</a></p>
+          </div>
+          <p id="observe-description" class="visually">A gold marker moves across the 3D scene on the right. The full panorama on the left changes with the camera position and shows the scene from each new viewpoint.</p>
+        </figure>
+            <div class="track-links">
+          <a class="ref" href="https://github.com/MrZihan/Image2Sim">Image2Sim renderer <span aria-hidden="true">↗</span></a>
+          <a class="ref" href="https://huggingface.co/datasets/MrZihanWang/Image2Sim-V1">Models and data <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="live-kit" data-official="observe" hidden><b>Challenge resources</b><div class="resources"></div></div>
+          </div>
+          <div class="spec-info">
+            <dl class="spec-list">
+          <div><dt>Input</dt><dd>Sparse RGB-D panoramas with known camera poses, plus a sequence of query poses.</dd></div>
+          <div><dt>Output</dt><dd>One <strong>1024 × 512 RGB-D panorama</strong> per query pose. Use equirectangular projection and preserve the query order.</dd></div>
+          <div><dt>File format</dt><dd><p><strong>Real views</strong> · One RGB PNG and one 16-bit depth PNG per view.</p>
+            <p><strong>Synthetic trajectories</strong> · One lossless RGB <code>.mp4</code> and one depth <code>.npz</code> per trajectory.</p></dd></div>
+          <div><dt>Time limit <small>RTX 4090</small></dt><dd>Set up each scene in <strong>60 minutes or less</strong>. Render at least <strong>10 RGB-D frames per second</strong> at batch size 1.</dd></div>
+          <div><dt>Ranking</dt><dd>We rank entries by RGB peak signal-to-noise ratio (PSNR). <strong>Higher is better.</strong> To qualify, depth accuracy (δ₁) must meet a threshold we will publish before testing.</dd></div>
+        </dl>
+          </div>
+          <div class="spec-methods">
+            <details class="manual-more">
+          <summary>File layout and rendering speed</summary>
+          <div class="method">
+            <p>The proposed Observe submission is one ZIP file with <code>submission.json</code> and the <code>predictions/</code> folder at the root. Keep RGB and depth in the same query order. Store radial depth as unsigned 16-bit integers in millimeters.</p>
+            <h3>Real scenes</h3>
+            <p>Use matching frame IDs for the 8-bit RGB images and depth maps. Place them in separate folders under each scene.</p>
+            <pre><code>predictions/
+  &lt;scene_id&gt;/
+    heldout_views/
+      rgb/
+      depth_mm/</code></pre>
+            <h3>Synthetic scenes</h3>
+            <p>We plan to sample 64–128 views per trajectory at 0.25 m intervals. Follow the supplied list of query poses for each trajectory.</p>
+            <p>Use the starter kit’s lossless encoding script for RGB video. The <code>depth_mm</code> array has shape <code>[T, 512, 1024]</code>, where <code>T</code> is the number of frames.</p>
+            <pre><code>predictions/
+  &lt;scene_id&gt;/
+    &lt;trajectory_id&gt;/
+      rgb.mp4
+      depth_mm.npz</code></pre>
+            <h3>Speed check</h3>
+            <p>Use only the source views during setup. Render one query pose at a time without precomputing target frames. Include refinement and postprocessing in the measured time. Exclude disk writes and compression. Use the same model and settings for scoring and timing.</p>
+          </div>
+        </details>
+        <details class="manual-more">
+          <summary>Depth eligibility and PSNR scoring</summary>
+          <div class="method">
+            <p><strong>Depth check.</strong> A pixel with valid reference depth passes if both the predicted-to-reference depth ratio and its reciprocal are below 1.25. Invalid predictions fail. The fraction of passing pixels is δ₁. We use metric depth without scale fitting.</p>
+            <p><strong>Eligibility.</strong> The mean δ₁ across scenes must meet a threshold calibrated on validation data. We will publish the threshold before the leaderboard opens. Entries below it receive diagnostics but no rank.</p>
+            <p><strong>Aggregation.</strong> For real scenes, average the held-out views. For synthetic scenes, average the frames in each trajectory, then the trajectories in each scene. Each scene carries equal weight. We also report real and synthetic results separately.</p>
+            <p>SSIM, LPIPS and depth errors are supplementary measures. They do not change the PSNR ranking.</p>
+          </div>
+        </details>
+          </div>
+        </div>
+      </article>
+      <article class="track-chapter" id="act" aria-labelledby="act-name">
+        <h3 id="act-name">Act<span>Real2Sim Navigation</span></h3>
+        <div class="spec-detail">
+          <p class="task-sentence">Follow a natural language instruction to reach a goal along a navigable 3D path.</p>
+          <div class="demo-and-links">
+            <figure class="track-demo">
+          <div class="demo-player" data-track="Act" data-seconds="12">
+            <video width="1920" height="1080" muted playsinline controls preload="none"
+              poster="../assets/track-demos/act.webp" src="../assets/track-demos/act.mp4"
+              aria-label="Act demonstration" aria-describedby="act-description">
+              <a href="../assets/track-demos/act.mp4">Watch the Act demo</a>
+            </video>
+            <p class="demo-error" hidden><a href="../assets/track-demos/act.mp4">Open the Act video (MP4)</a></p>
+          </div>
+          <p id="act-description" class="visually">The agent walks toward the windows, turns left at the end of the table and stops at the sink under the cabinets. The highlighted words and the path beside the panorama track the same movement.</p>
+        </figure>
+            <div class="track-links">
+          <a class="ref" href="https://github.com/MrZihan/Image2Sim">Image2Sim baseline <span aria-hidden="true">↗</span></a>
+          <a class="ref" href="https://github.com/MrZihan/Image2Sim#train-image2nav-navigation-model">Image2Nav training <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="live-kit" data-official="act" hidden><b>Challenge resources</b><div class="resources"></div></div>
+          </div>
+          <div class="spec-info">
+            <dl class="spec-list">
+          <div><dt>Input</dt><dd>All RGB-D panoramas with known camera poses, a start pose and a navigation instruction.</dd></div>
+          <div><dt>Output</dt><dd>One navigable 3D path per episode, in meters. Space consecutive points at most <strong>0.3 m</strong> apart. Keep each point within <strong>0.1 m</strong> of navigable ground.</dd></div>
+          <div><dt>File format</dt><dd>Write one row per episode in <code>trajectories.jsonl</code>. The last point in the trajectory marks the stop.<span class="array-list"><code>scene_id</code> <code>episode_id</code> <code>trajectory_m</code></span></dd></div>
+          <div><dt>Time limit <small>RTX 4090</small></dt><dd><strong>Up to 120 seconds per episode</strong>, including setup and preprocessing.</dd></div>
+          <div><dt>Ranking</dt><dd>Success weighted by path length (SPL). <strong>Higher is better.</strong> An episode succeeds if the path is valid and ends <strong>less than 3 m</strong> from the goal by geodesic distance.</dd></div>
+        </dl>
+          </div>
+          <div class="spec-methods">
+            <details class="manual-more">
+          <summary>Path validity and SPL scoring</summary>
+          <div class="method">
+            <p><strong>Validity.</strong> Start at the supplied position within the validator’s tolerance. We check the straight-line distance between consecutive points and verify that every segment stays in the navigable region.</p>
+            <p><strong>Success.</strong> We measure the shortest navigable distance from the last point to the goal. Invalid paths and failed episodes score zero.</p>
+            <p><strong>Efficiency.</strong> For each success, divide the shortest navigable start-to-goal distance by the greater of that distance and the actual path length. SPL is the average over all episodes, including failures. We report success rate separately.</p>
+          </div>
+        </details>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="data" class="shared guide-view" aria-labelledby="data-name">
+      <div class="section-line">
+        <h2 id="data-name">Data and code</h2>
+      </div>
+      <p class="section-note">Counts refer to scenes unless noted. The 2027 release plan includes five sets of validation examples per track.</p>
+      <table class="splits">
+        <caption class="visually">Training, validation and hidden test data by track</caption>
+        <thead><tr><th scope="col">Track</th><th scope="col">Training</th><th scope="col">Validation</th><th scope="col">Hidden test</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="#build">Build</a></th>
+            <td><span class="mobile-label" aria-hidden="true">Training</span><span>900 real + 8,100 synthetic<small>RealSee3D</small></span></td>
+            <td><span class="mobile-label" aria-hidden="true">Validation</span><span>50 real + 50 synthetic<small>RealSee3D</small></span></td>
+            <td><span class="mobile-label" aria-hidden="true">Hidden test</span><span>50 real + 50 synthetic</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#observe">Observe</a></th>
+            <td><span class="mobile-label" aria-hidden="true">Training</span><span>900 real + 8,100 synthetic<small>RealSee3D</small></span></td>
+            <td><span class="mobile-label" aria-hidden="true">Validation</span><span>50 real + 50 synthetic<small>RealSee3D</small></span></td>
+            <td><span class="mobile-label" aria-hidden="true">Hidden test</span><span>50 real + 50 synthetic<small>Sparse real views and dense synthetic trajectories</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#act">Act</a></th>
+            <td><span class="mobile-label" aria-hidden="true">Training</span><span>Image2Sim and Image2Nav training data</span></td>
+            <td><span class="mobile-label" aria-hidden="true">Validation</span><span>50 synthetic<small>1,000 episodes</small></span></td>
+            <td><span class="mobile-label" aria-hidden="true">Hidden test</span><span>50 real + 50 synthetic<small>1,000 real + 1,000 synthetic episodes</small></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="source-row">
+        <h3>Challenge resources</h3>
+        <div id="official-links"><p>Official data splits and starter kits are not yet available.</p></div>
+      </div>
+      <div class="source-row">
+        <h3>Research resources</h3>
+        <div>
+          <p>Apply for <a class="ref" href="https://github.com/realsee-developer/RealSee3D">RealSee3D <span aria-hidden="true">↗</span></a> and request <a class="ref" href="https://huggingface.co/datasets/MrZihanWang/Image2Sim-V1">Image2Sim-V1 data and checkpoints <span aria-hidden="true">↗</span></a> separately. Each provider’s terms apply.</p>
+          <p class="resource-links"><a href="https://github.com/realsee-developer/Argus">Argus <span aria-hidden="true">↗</span></a><a href="https://github.com/MrZihan/Image2Sim">Image2Sim <span aria-hidden="true">↗</span></a><a href="https://github.com/MrZihan/Image2Sim#train-image2nav-navigation-model">Image2Nav <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+      <details class="manual-more dataset-example" id="resources">
+        <summary>How the data and baselines work</summary>
+        <div class="example-source"><div><h3>Seeing the same scene from different views</h3>
+<p>RealSee3D pairs panoramas with depth and camera poses. Explore the Argus reconstruction from a new viewpoint to see which surfaces the original images constrain and where the model must infer geometry.</p>
+<a class="out" href="https://argus-paper.realsee.ai/#demo">Open the interactive Argus reconstruction<span aria-hidden="true" class="ext">↗</span></a></div>
+<figure><a aria-label="Open the RealSee3D examples at full size" href="../assets/realsee3d.png"><picture><source type="image/webp" srcset="../assets/realsee3d-preview.webp"/><img alt="Side-by-side examples from RealSee3D. A real home and a synthetic apartment with panoramic RGB and depth observations." height="1163" loading="lazy" src="../assets/realsee3d.png" width="4352"/></picture></a><figcaption>RealSee3D figure by RealSee · <a class="out" href="https://argus-paper.realsee.ai/#dataset">Argus project<span aria-hidden="true" class="ext">↗</span></a></figcaption></figure>
+</div>
+<p class="subnote">The challenge uses its own training and evaluation splits.</p>
+<p class="subnote">For dataset questions, <a href="../index.html#contact">email the organizers</a> with the track name and scene ID. Please omit private images and test files.</p>
+      </details>
+    </section>
+    <section class="chapter calendar-block guide-view" id="dates" aria-labelledby="dates-name">
+      <div class="chapter-head">
+        <p class="chapter-index">2027 · Planned</p>
+        <h2 id="dates-name">Key dates</h2>
+        <p class="time-note">All deadlines use Anywhere on Earth (AoE, UTC−12).</p>
+        
+      </div>
+      <div class="chapter-content">
+        <dl class="spec-list date-list">
+          <div><dt>Jan 29</dt><dd>We release training and validation data, baseline code, sample submissions and documentation.</dd></div>
+          <div><dt>Feb 1</dt><dd>We release the test inputs and open the official leaderboards.</dd></div>
+          <div class="due-row"><dt>Apr 15</dt><dd><strong data-rule-deadline>Final entries due at 23:59 AoE (UTC−12)</strong><p>Submit your predictions and select one final entry per track.</p></dd></div>
+          <div><dt>Apr 16–28</dt><dd>Organizers verify code and models and review the rankings.</dd></div>
+          <div><dt>May 1</dt><dd>We announce the winners and invite them to present.</dd></div>
+          <div><dt data-date>Jun 20 or 21</dt><dd>Each track winner gives an eight-minute talk at the workshop in Seattle.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="shared guide-view" id="rules" aria-labelledby="rule-name">
+      <div class="section-line">
+        <h2 id="rule-name">Rules and prizes</h2>
+      </div>
+      <p class="section-note">RealSee sponsors <strong>US$5,000</strong> in prizes. Only verified entries qualify.</p>
+      <dl class="prize-row">
+        <div><dt>1st per track</dt><dd>$800</dd></div>
+        <div><dt>2nd per track</dt><dd>$400</dd></div>
+        <div><dt>3rd per track</dt><dd>$200</dd></div>
+        <div><dt>All-Track Award</dt><dd>$800</dd></div>
+      </dl>
+      <dl class="rule-list">
+        <div><dt>All-Track Award</dt><dd>Earn a verified rank in all three tracks under the same team ID. The lowest average rank wins. In a tie, the team that placed higher in its weakest track wins. Teams still tied share the award. Winners can also earn individual track prizes.</dd></div>
+        <div><dt>Entry limits</dt><dd>Each team may submit <strong>up to 10 entries per track</strong> and select one for the final ranking. You can validate locally as often as you like. Platform failures do not count toward the limit.</dd></div>
+        <div><dt>Eligibility</dt><dd>Organizers, challenge developers and anyone with access to private test references are ineligible for rankings and awards.</dd></div>
+        <div><dt>External resources</dt><dd>You may use external training data, models and agents. Disclose these resources, including any large models and APIs you use, and follow their licenses.</dd></div>
+        <div><dt>Test scenes</dt><dd>You may run fixed models, including generative models, and use deterministic projection, fusion and navigation search. Do not train, adapt or fit parameters on test scenes.</dd></div>
+        <div><dt>Runtime</dt><dd>Report your inference GPU model, device count and runtime. Entries must meet the time limits on an <strong>NVIDIA RTX 4090</strong> to qualify.</dd></div>
+        <div><dt>Verification</dt><dd>Finalists must provide code, checkpoints, dependencies and instructions to reproduce their scores and runtime with the same settings.</dd></div>
+      </dl>
+      <details class="manual-more package">
+        <summary>Submission package and final checks</summary>
+        <div class="method">
+          <p>Follow the sample submission for your track and run the official validator before uploading.</p>
+          <ul>
+            <li>Include your team ID, track, split, method, schema version and dataset version in the submission record.</li>
+            <li>List hardware, runtime and external resources. For Observe, include the measured RGB-D frame rate.</li>
+            <li>Check file names, units, frame order and coverage against the validation examples. Missing predictions still count toward the total number of cases scored.</li>
+          </ul>
+          <p>We will publish the validators, timing protocol, depth threshold and tie rules before testing. Each track opens independently. See <a href="#compare">Tracks &amp; rankings</a> for submission links and results.</p>
+        </div>
+      </details>
+      <div class="manual-end">
+        <a href="../index.html#contact">Contact the organizers <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+  <div class="wrap guide-return"><a href="../index.html#challenges">← Back to workshop</a></div>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="../index.html">NeurSim <span>2027</span></a>
+<p>CVPR 2027 workshop in Seattle, Washington</p></div>
+<div><a class="" href="mailto:zihan.wang@u.nus.edu">zihan.wang@u.nus.edu</a> <a class="out" href="https://cvpr.thecvf.com/Conferences/2027">CVPR 2027<span aria-hidden="true" class="ext">↗</span></a> <a class="" href="#top">Back to top ↑</a></div></div></footer>
+</body></html>

@@ -1,0 +1,11 @@
+/* NeurSim accents. Blue ink on white, light blue on film and scan controls. */
+:root {
+  --accent: #104fcc;
+  --accent-hover: #0a3798;
+  --accent-line: #1689ff;
+  --accent-wash: #eef4ff;
+  --accent-selection: #cfe3ff;
+  --accent-light: #92c9ff;
+  --accent-light-hover: #c6e3ff;
+  --accent-tap: rgb(22 137 255 / 18%);
+}

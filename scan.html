@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Inspect the RGB-D scan · NeurSim 2027</title><meta content="Explore how 449 RGB-D frames from a single walkthrough constrain the 3D geometry of the scene in the NeurSim film." name="description"/>
+<!-- NeurSim sharing -->
+<meta property="og:url" content="https://neursim.github.io/scan.html"/>
+<link rel="canonical" href="https://neursim.github.io/scan.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="NeurSim 2027"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="Inspect the RGB-D scan · NeurSim 2027"/>
+<meta property="og:description" content="Explore how 449 RGB-D frames from a single walkthrough constrain the 3D geometry of the scene in the NeurSim film."/>
+<meta property="og:image" content="https://neursim.github.io/assets/neursim-2027.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="NeurSim at CVPR 2027 · Neural Simulation from Real-World Captures for Embodied AI"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Inspect the RGB-D scan · NeurSim 2027"/>
+<meta name="twitter:description" content="Explore how 449 RGB-D frames from a single walkthrough constrain the 3D geometry of the scene in the NeurSim film."/>
+<meta name="twitter:image" content="https://neursim.github.io/assets/neursim-2027.jpg"/>
+<meta name="twitter:image:alt" content="NeurSim at CVPR 2027 · Neural Simulation from Real-World Captures for Embodied AI"/>
+<!-- /NeurSim sharing -->
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'/%3E"/>
+<link rel="apple-touch-icon" href="assets/icon-180.png" sizes="180x180"/>
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="assets/palette.css?v=65"/>
+<style>
+@font-face{font-family:DM;src:url(assets/dm-sans.woff2) format("woff2");font-display:swap;font-weight:100 1000}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 DM,Arial,sans-serif;color:#f5fbff;background:#040e18;min-height:100svh;display:flex;flex-direction:column}main,header{width:min(100% - 9vw,1520px);margin-inline:auto}
+header,section,.readout,.modes,.zoom{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:20px 0;border-bottom:1px solid #243241}header a{display:flex;gap:10px;align-items:center;color:#fff;font-weight:650;font-size:21px;letter-spacing:-.045em}
+a{color:var(--accent-light);text-decoration:none}a:hover{text-decoration:underline}header a:last-child{font-size:15px;letter-spacing:0;color:var(--accent-light)}
+main{flex:1;display:flex;flex-direction:column}section{margin:24px 0 10px}h1,p{margin:0}
+.label{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-light)}
+button{font:600 15px/1.4 DM,Arial,sans-serif;color:#d0deea;cursor:pointer;border:1px solid #395165;border-radius:7px;background:#112333;padding:10px 16px}button:hover{border-color:var(--accent-light-hover)}button[aria-pressed=true]{background:var(--accent-light);color:#062033;border-color:transparent}
+.modes{gap:7px}.zoom{gap:6px}.zoom button{font-size:14px;padding:6px 13px}
+.stage{position:relative;background:radial-gradient(ellipse at center,#122c3d 0%,#040e18 70%);height:clamp(367px,55svh,1024px);min-height:330px;flex:1;isolation:isolate}
+canvas{position:absolute;width:100%;height:100%;cursor:grab;inset:0;touch-action:none}canvas:active{cursor:grabbing}
+#status{position:absolute;inset:0;display:grid;place-content:center;color:#bad3e0;text-align:center;pointer-events:none}#status[hidden]{display:none}
+.meter{padding-bottom:14px}.readout>span{color:#bad0e0;font-size:15px}#stamp{font:14px/1.3 Consolas,monospace;color:var(--accent-light)}#tip{color:#bed0df;font-size:14px}
+input{width:100%;accent-color:var(--accent-light);cursor:pointer;margin:12px 0 10px}
+@media(max-width:700px){section{align-items:flex-start;flex-direction:column;gap:12px}header{padding:15px 0}header a{font-size:18px}header a:last-child{font-size:13px}.stage{min-height:268px;height:42svh}section{margin:17px 0 8px}button{font-size:14px;padding:8px 11px}.readout{gap:8px}.readout>span{font-size:13px}#stamp{font-size:12px}.zoom button{padding:5px 10px}#tip{font-size:12px}#count{flex-shrink:0}}
+/* Keep controls in the reach of touch and keyboard users. */
+:focus-visible{outline:3px solid var(--accent-light);outline-offset:3px}
+button{min-height:42px}
+.zoom button{min-width:42px;min-height:38px}
+input[type=range]{min-height:32px;margin:4px 0}
+@media(max-width:700px){
+ .modes{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}
+ .modes button{padding-inline:5px;line-height:1.23;min-height:48px}
+ .readout{flex-wrap:wrap;row-gap:5px}
+ .readout p{flex:1;min-width:165px}
+ .readout #stamp{margin-left:auto}
+ #tip{font-size:13px}
+ .zoom button{min-width:44px;min-height:44px}
+ .zoom{margin-left:auto}
+ .readout>p#tip{font-size:13px;line-height:1.4}
+ .meter{padding-bottom:9px}
+ header{gap:8px}
+}
+@media(max-width:375px){
+ header a{gap:5px;font-size:16px}
+ header a:last-child{font-size:12px}
+ 
+ .readout #stamp{margin:0}
+ .stage{min-height:240px}
+}
+header a:first-child{gap:6px;white-space:nowrap}header a:first-child span{color:var(--accent-light);font-size:.69em;font-weight:610;letter-spacing:-.03em;margin-top:4px}
+</style>
+<script defer="" src="assets/three-r160.min.js"></script><script defer="" src="assets/home/scan.js?v=43"></script><script defer="" src="assets/home/orbit.js?v=66"></script></head>
+<body>
+<header><a href="index.html">NeurSim <span>2027</span></a><a href="index.html#overview">← Back to workshop</a></header>
+<main><section><h1 class="label">ARKitScenes   /   47330990</h1>
+<div aria-label="Display mode" class="modes" role="group"><button aria-pressed="false" id="pts">Depth points</button><button aria-pressed="true" id="surface">Fused surface</button><button aria-pressed="false" id="travel">Camera path</button></div></section>
+<div class="stage"><canvas aria-label="3D reconstruction of a lounge, kitchen and stairs. Drag to rotate, use the arrow keys or press Home to reset." id="scan" tabindex="0"></canvas><div id="status">Loading measured geometry…</div></div>
+<div class="meter">
+<div class="readout"><span id="count">449 / 449 RGB-D frames</span><span id="stamp"></span></div>
+<input aria-label="Recorded frame count" id="pos" max="449" min="1" type="range" value="449"/>
+<div class="readout"><p id="tip">Drag to rotate. Move the slider to see how each view adds depth samples to the scene.</p><div class="zoom"><button aria-label="Zoom out" id="minus">−</button><button aria-label="Zoom in" id="plus">+</button><button id="reset">Reset</button></div></div>
+</div></main>
+</body></html>

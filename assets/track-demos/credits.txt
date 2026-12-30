@@ -1,0 +1,19 @@
+NeurSim at CVPR 2027
+Challenge guide · Video notes
+
+Image2Sim © 2026 National University of Singapore
+Project and release terms
+https://github.com/MrZihan/Image2Sim
+
+The workshop demonstrations share a scene. Matching shots connect three independent tasks. Camera motion, projections and annotations were adapted for the guide.
+
+Build · 11 s
+The point cloud illustrates the target geometry using supplied calibration and depth for 25 views. Three camera locations are highlighted. It does not show a reconstruction benchmark result.
+
+Observe · 9 s
+Image2Sim rendered 181 poses at 2048 × 1024 with one Pixel Flow step and checkpoint iteration 400000. The gold marker indicates the camera center. The panorama shows RGB only. The challenge requires both RGB and radial depth at 1024 × 512 per query pose.
+
+Act · 12 s
+The 13.50 m segment comes from a goal-planned route executed with the Image2Sim planner. The instruction describes the existing route. The dot follows the position under the camera through 286 queries. This visualization does not measure a language policy’s performance.
+
+The three videos are silent H.264 web encodes of the supplied full HD demonstrations.

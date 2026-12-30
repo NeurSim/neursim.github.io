@@ -1,0 +1,49 @@
+﻿NeurSim | CVPR 2027
+Learning to simulate the world. Learning to act in it.
+
+Real-world Captures
+
+A scan constrains what a room looks like and where its surfaces lie. Predicting how objects in that room will move under contact requires further assumptions. The film follows one scene through both stages, then shows how the outcome of an action can inform the next attempt.
+
+The source is training sequence 47330990 from Apple ARKitScenes. We used images, mobile LiDAR depth and confidence, camera poses, calibration and furniture annotations. The recording covers a lounge, a passage, an adjoining kitchen and dining area, and part of a staircase.
+
+We aligned and fused 449 RGB-D frames with Open3D. The interactive viewer shows depth samples and a simplified mesh from this recording, with the ceiling and near walls hidden. The cutaway on the workshop homepage shows the completed simulation.
+
+Physical Simulation
+
+We used the colored mesh, registered depth, camera poses and reference views to model the home at metric scale. We rebuilt the kitchen window, tiled floor, seating, furniture and stairs in Blender. Several textures, including the view through the window, come from the recording. We inferred occluded geometry, small furnishings, optical properties and lighting. We chose simplified collision shapes for objects involved in the task and set the cup’s mass and friction for the demonstration.
+
+Sharpa North carries a sealed cup into the lounge. The simulated base follows a smooth path. Each wheel steers and turns according to the velocity at its point of contact with the floor. The head looks into each turn, then turns back toward the work surface. We maintained the grasp relative to the moving robot and tested the carry motion separately in MuJoCo.
+
+One hand holds the cup while the other turns the lid. The model combines finger contacts and gravity with a simplified four-start screw mechanism. After about a quarter turn, the lid leaves the guide and the two objects move independently. We rendered the simulated motion with Blender Cycles.
+
+Robot Learning
+
+The placement trials illustrate a local adjustment to an action. Each trial starts with the same grasp above the table. The cup, table, finger commands and timing of the thumb remain fixed. We change the wrist angle around the intended center of the cup and adjust the wrist position to account for the tilt. Gravity and contact determine whether the cup tips, rocks or settles. We did not prescribe the cup’s motion after release.
+
+The dotted line marks the projected vertical. The angles on screen measure the three-dimensional tilt of the cup at first contact with the table. We started with wrist offsets of 34° and 18°, measured the resulting inclinations and used the local slope to estimate the offset for a vertical landing. We rounded that offset to a whole degree. The three measured contact angles were 34.0°, 17.9° and 0.68°. We had previously tuned the nominal release in this setup.
+
+The contact shots share a viewpoint and include half-speed playback. Each 0.4-second rewind returns the viewer to the initial grasp. All three trials run forward in MuJoCo. They illustrate action refinement in a single simulated setting. Establishing generalization would require separate tests on new objects, tasks and real hardware.
+
+Sources and credits
+
+Apple ARKitScenes, Baruch et al., NeurIPS Datasets and Benchmarks, 2021.
+Copyright (C) 2021 Apple Inc. All Rights Reserved.
+https://github.com/apple-aiml-research/ARKitScenes
+See applelic.md for the license and notices.
+
+Sharpa North D01-W HA1.2 and Wave hands. Copyright 2025 Sharpa Group.
+https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01
+The project converts the supplied USD visual meshes and materials for Blender, adapts the MuJoCo collision model for two hands and adds a tumbler, a threaded lid and original trajectories. See Sharpa-LICENSE.txt, Sharpa-NOTICE.txt and Apache-2.0.txt.
+
+Open3D, MuJoCo, Blender, Three.js and DM Sans
+https://www.open3d.org/
+https://mujoco.org/
+https://www.blender.org/
+https://threejs.org/
+https://github.com/google/fonts/tree/main/ofl/dmsans
+The website includes the Three.js and font license files in assets.
+
+Discussion guide
+
+The discussion guide shows a still from our simulation of fabric draped over two rollers. The workshop team wrote the discussion questions.

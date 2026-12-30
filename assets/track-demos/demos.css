@@ -1,0 +1,73 @@
+/* Guide videos keep the entire 360-degree image and the embedded text in view. */
+.guidepage .track-demo{min-width:0;margin:0 0 23px}
+.guidepage .demo-player{
+  --control:42px;--active:var(--accent-light);--rail:#4b607b;
+  background:#0a171f;color:#eaf3ff;border-radius:12px;overflow:hidden;
+  font-size:14px;line-height:1.2;
+}
+.demo-player video{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0a151a
+}
+.demo-player.has-tools video{cursor:pointer}
+.demo-player .demo-tools{
+  color:#e5f0ff;display:flex;align-items:center;gap:2px;
+  padding:0 6px;background:#0c1b30;border-top:1px solid #273b55
+}
+.demo-tools button{
+  display:grid;place-items:center;height:var(--control);width:var(--control);
+  border-radius:6px;flex:none;touch-action:manipulation
+}
+.demo-tools button:hover{background:#1f3554;color:var(--active)}
+.demo-tools .demo-play{color:var(--active)}
+.demo-tools svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+.demo-tools .demo-play svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.demo-player:not(.is-playing) .pause-icon,.demo-player.is-playing .play-icon,
+.demo-player:not(.is-full) .exit-icon,.demo-player.is-full .full-icon{display:none}
+.demo-tools .demo-time{
+  color:#d4e2f6;font-size:13px;font-weight:520;font-variant-numeric:tabular-nums;
+  white-space:nowrap;letter-spacing:.008em;margin:0 3px 0 6px
+}
+.demo-tools .demo-time span+span{color:#abc2dd}
+.demo-tools .demo-time span+span:before{content:" / ";white-space:pre;color:#849ab6}
+.guidepage .demo-tools input[type=range]{
+  flex:1;min-width:30px;cursor:pointer;appearance:none;-webkit-appearance:none;
+  width:auto;height:var(--control);background:transparent;padding:0;margin:0 5px;
+  border:none;border-radius:4px;color:var(--active);accent-color:var(--active)
+}
+.demo-tools input::-webkit-slider-runnable-track{
+  height:4px;border-radius:4px;
+  background:linear-gradient(to right,var(--active) var(--played,0%),var(--rail) var(--played,0%))
+}
+.demo-tools input::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;height:12px;width:12px;border-radius:100%;
+  margin-top:-4px;background:var(--active);box-shadow:0 0 0 1px #00132d66
+}
+.demo-tools input::-moz-range-track{height:4px;border-radius:4px;background:var(--rail)}
+.demo-tools input::-moz-range-progress{background:var(--active);height:4px;border-radius:4px}
+.demo-tools input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--active)}
+.guidepage .demo-tools :is(input[type=range],button):focus-visible{outline:2px solid var(--active);outline-offset:-3px}
+.guidepage .track-demo figcaption{
+  margin-top:10px;color:var(--mute);font-size:clamp(14px,1.05vw,16px);line-height:1.5;
+  letter-spacing:-.002em;text-wrap:pretty
+}
+html.demo-expanded,html.demo-expanded body{overflow:hidden}
+.guidepage .demo-player.is-full{
+  position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;
+  border-radius:0;background:#020a0e;width:100%;height:100%;height:100dvh;--control:48px
+}
+.demo-player.is-full video{flex:1;min-height:0;height:0;background:transparent}
+.demo-player.is-full .demo-tools{flex:none;padding:0 10px env(safe-area-inset-bottom)}
+.guidepage .track-demo .demo-error{padding:10px 16px;background:#0c1b30;color:white}
+.guidepage .demo-error a{color:var(--accent-light);text-decoration:underline}
+@media(max-width:600px){
+  .guidepage .track-demo{margin-bottom:18px}
+  .guidepage .demo-player{border-radius:9px;--control:40px}
+  .demo-player .demo-tools{gap:0;padding:0 3px}
+  .demo-tools .demo-time{font-size:12px;margin:0 0 0 5px}
+  .guidepage .track-demo figcaption{margin-top:8px;font-size:13.5px}
+}
+@media(max-width:360px){.demo-tools .demo-time span:first-child{display:none}.demo-tools .demo-time span+span:before{content:none}}
+@media print{
+  .guidepage .demo-player .demo-tools,.guidepage .demo-error{display:none!important}
+  .guidepage .track-demo{break-inside:avoid;max-width:105mm;margin-bottom:12px}
+}

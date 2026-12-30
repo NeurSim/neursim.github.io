@@ -1,0 +1,58 @@
+/* The workshop page introduces the tasks. The guide holds the specifications. */
+#challenges .challenge-links,
+#challenges .challenge-references,
+#challenges .published-track {
+  display:flex; align-items:center; flex-wrap:wrap; gap:0 clamp(18px,2.3vw,30px);
+}
+#challenges :is(.challenge-links,.challenge-references,.published-track) a {
+  display:inline-flex; align-items:center; min-height:42px; gap:6px;
+  font-size:15px; font-weight:570; line-height:1.4; color:var(--tone); text-decoration:none;
+}
+#challenges :is(.challenge-links,.challenge-references,.published-track) a:hover {text-decoration:underline}
+#challenges .challenge-bridge {margin-top:12px}
+#challenges .challenge-lead strong {font-weight:500; color:inherit}
+#challenges .track-directory {margin-top:24px; border-top:1px solid var(--rule)}
+#challenges .track-directory article {border-bottom:1px solid var(--rule); scroll-margin-top:16px}
+#challenges .track-directory a {
+  display:grid; grid-template-columns:13% minmax(0,1fr) auto; align-items:center;
+  gap:6px clamp(18px,2vw,30px); padding:20px 15px; color:var(--ink); text-decoration:none;
+}
+#challenges .track-directory :is(article:target,a:hover,a:focus-visible) {background:var(--soft)}
+#challenges .track-directory article:target {box-shadow:inset 3px 0 var(--tone)}
+#challenges .track-directory h3 {font-size:20px; font-weight:630; line-height:1.35; letter-spacing:-.025em}
+#challenges .track-purpose strong {display:block; font-size:17px; line-height:1.4; font-weight:600; letter-spacing:-.012em}
+#challenges .track-purpose p {margin:4px 0 0; font-size:var(--read-type); color:var(--mid-ink); line-height:1.5; text-wrap:pretty}
+#challenges .demo-link {display:inline-flex; align-items:center; gap:7px; font-size:15px; font-weight:595; color:var(--tone)}
+#challenges .demo-link time {font-size:14px; font-weight:465; color:var(--secondary); font-variant-numeric:tabular-nums; min-width:4ch}
+#challenges .track-directory a:is(:hover,:focus-visible) h3 {color:var(--tone); text-decoration:underline}
+#challenges .challenge-references {padding-top:10px; margin-bottom:-9px; scroll-margin-top:12px}
+/* Pending releases are listed under Data & code. Promote live links here. */
+#challenges #official-links>p:only-child {display:none}
+#challenges .published-track {margin-top:8px; border-top:1px solid var(--rule)}
+@media(max-width:980px){
+  #challenges .track-directory a {padding:17px 9px; grid-template-columns:15% minmax(0,1fr) auto}
+  #challenges .track-directory h3 {font-size:19px}
+}
+@media(max-width:700px){
+  #main #challenges .sectiontitle {flex-direction:row; flex-wrap:wrap; align-items:center; gap:2px 12px}
+  #challenges .challenge-links a {font-size:14px; gap:4px}
+  #challenges .track-directory {margin-top:19px}
+  #challenges .track-directory a {grid-template-columns:1fr auto; padding:14px 0; gap:4px 12px}
+  #challenges .track-directory article:target {box-shadow:none}
+  #challenges .track-purpose {grid-column:1/-1}
+  #challenges .track-purpose strong {font-size:16px; font-weight:565}
+  #challenges .track-purpose p {font-size:15px}
+  #challenges .demo-link {grid-area:1/2; font-size:14px}
+  #challenges .challenge-references {column-gap:18px}
+  #challenges .challenge-references a {font-size:14px}
+}
+@media(max-width:450px){
+  #challenges .challenge-references {justify-content:space-between; column-gap:9px}
+}
+@media(max-width:340px){
+  #challenges .challenge-links a span {display:none}
+}
+@media print{
+  #challenges .track-directory article {break-inside:avoid}
+  #challenges .demo-link {display:none}
+}

@@ -1,0 +1,271 @@
+#main :is(#dates,#topics,#speakers,#schedule,#posters,#challenges,#organizers,#overview) {
+  --ink:#14273a;--blue:var(--tone);--slate:var(--mid-ink);--highlight:var(--tone);
+  --hair:var(--rule);--edge:var(--rule);--bg:#fff;
+  color:var(--ink);background:var(--paper);
+}
+#main :is(#dates,#topics,#speakers,#posters,#overview),#main :is(#schedule,#challenges,#organizers)>.wrap.section{
+  padding-block:var(--pad);border:0;scroll-margin-top:0;
+}
+#main :is(#topics,#speakers,#posters),#main :is(#schedule,#challenges,#organizers)>.wrap.section{
+  border-top:1px solid var(--rule)
+}
+#main :is(#dates,#overview,#topics,#speakers,#schedule,#posters,#challenges,#organizers) h2{
+  font-size:var(--heading);font-weight:650;letter-spacing:-.037em;line-height:1.16;color:var(--ink);margin:0;
+}
+#main .sectiontitle{align-items:center;margin:0;gap:7px 18px}
+#main :is(#dates,#topics,#speakers,#schedule,#posters,#challenges,#organizers,#overview) :is(a,button,summary):focus-visible,.home header :focus-visible {outline:2px solid var(--tone);outline-offset:3px}
+#main :is(#dates,#topics,#speakers,#schedule,#posters,#challenges,#organizers,#overview) ::selection{background:var(--accent-selection);color:var(--ink)}
+#main .muted,.dates-heading>div>span {font-size:15px;color:var(--secondary);font-weight:460}
+#main #dates{padding-bottom:0}
+.dates-heading,.dates-heading>div,.dates-table td>div,.poster-submit,.small-utilities,.return-link{
+  display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap
+}
+.dates-heading,.dates-table td>div{justify-content:space-between}
+.dates-heading{margin-bottom:16px;align-items:center}
+.dates-heading>div:first-child{gap:6px 17px}
+#dates-filter{gap:clamp(16px,2.1vw,32px)}
+#dates-filter button{
+  color:var(--secondary);font-size:15px;font-weight:540;letter-spacing:-.012em;
+  min-height:43px;position:relative;white-space:nowrap
+}
+#dates-filter button[aria-pressed=true],#dates-filter button:hover{color:var(--tone)}
+#dates-filter button[aria-pressed=true]{font-weight:660}
+#dates-filter button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 2px;height:2px;background:var(--tone)}
+#dates .dates-table{border-collapse:collapse;width:100%;font-size:var(--read-type);line-height:1.44;text-align:left}
+#dates tbody tr{border-block:1px solid var(--rule);background:white}
+#dates .dates-table :is(th,td){padding:12px 15px;text-align:left;vertical-align:top}
+#dates tbody th{width:17.5%;font-size:1em;font-weight:615;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+#dates tbody td{color:var(--mid-ink)}
+#dates td>div{gap:4px 18px}
+#dates .deadline:not(.is-past){background:var(--wash);box-shadow:inset 3px 0 var(--tone)}
+#dates .deadline:not(.is-past) :is(th,td){color:var(--ink);font-weight:640}
+#dates .deadline:not(.is-past) th{color:var(--tone)}
+#dates .deadline span{font-size:.94em;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:575}
+#dates td a,#posters .return-link a{color:var(--tone);font-size:15px;font-weight:580;white-space:nowrap;text-decoration:none}
+#dates td a:hover,#posters .return-link a:hover{text-decoration:underline}
+#main #overview {grid-template-columns:1.32fr 1fr;column-gap:5%;padding-block:var(--pad) calc(var(--pad) - 7px)}
+#overview .about-copy {max-width:none}
+#overview .about-copy h2 em{display:inline;color:inherit}
+#overview .about-copy p:not(.label){font-size:var(--read-type);color:var(--mid-ink);line-height:1.59;margin-top:13px}
+#overview .about-copy .opening{font-size:clamp(17px,1.42vw,20px)!important;letter-spacing:-.015em;color:var(--ink)!important;font-weight:510;margin-top:19px!important;line-height:1.48!important;text-wrap:pretty}
+#overview .room-figure{align-self:center}
+#overview .room-figure img{max-height:260px;object-fit:contain;filter:none}
+#overview .room-figure>span{font-size:15px;font-weight:570;color:var(--tone)}
+#overview .at-a-glance{background:white;border:0;padding:0;margin-top:24px;border-radius:0}
+#overview .at-a-glance .quicklinks{width:100%;justify-content:center}
+#overview .quicklinks a{font-size:15.5px;font-weight:490;color:var(--mid-ink);justify-content:center;flex:1}
+#overview .quicklinks a+a{border-color:var(--rule);padding-left:0;margin-left:0}
+#overview .quicklinks b{color:var(--ink);font-size:21px;font-weight:630;letter-spacing:-.025em}
+#overview .quicklinks a:hover b{color:var(--tone)}
+#topics .topic-head{margin-bottom:22px}
+#topics .topic-grid{display:block}
+#topics .study{display:grid;grid-template-columns: minmax(200px,26%) 1fr;grid-template-rows:auto auto;align-items:start;border-top:1px solid var(--rule);gap:7px var(--space);padding:22px 0}
+#topics .study:last-child{padding-bottom:0}
+#topics .study .phase{grid-area:1/1/3/2;color:var(--ink);font-size:clamp(16px,1.33vw,18px);gap:12px;line-height:1.4;font-weight:615;align-items:baseline}
+#topics .phase span,#challenges .challenge-name span:first-child{font:520 14px/1.3 "DM Sans",sans-serif;color:var(--secondary);border:0;padding:0;letter-spacing:0;white-space:nowrap;flex:0 0 17px;font-variant-numeric:tabular-nums}
+#topics .study h3{grid-area:1/2;font-weight:610;letter-spacing:-.019em;font-size:clamp(18px,1.5vw,20px);line-height:1.32;text-wrap:pretty}
+#topics .study .example{grid-area:2/2;max-width:78ch;font-size:var(--read-type);line-height:1.55;color:var(--mid-ink);text-wrap:pretty}
+#speakers .speaker-note{font-size:var(--read-type);margin-top:10px;color:var(--mid-ink)}
+#speakers .speaker-note strong{font-weight:460;color:inherit}
+#speakers .people,#organizers .orgs{--portrait-size:clamp(80px,7.6vw,100px);margin-top:24px}
+#organizers .orgs{margin-top:30px}
+#main :is(#speakers,#organizers) .profile h3{font-size:clamp(16px,1.32vw,18px);font-weight:610}
+#main :is(#speakers,#organizers) .affiliation{color:var(--secondary);font-size:14px}
+#schedule #slotnote{font-size:var(--read-type);color:var(--mid-ink);margin-top:10px}
+#schedule .tip-line{font-size:15px;color:var(--secondary);margin-top:2px}
+#schedule :is(.agenda20,.agenda20 summary,.agenda20 .subject,.agenda20 .hour,.agenda20 .panel-question,.agenda20 tbody th,.paper-head,.paper-head b){color:var(--ink)}
+#schedule .agenda20{margin-top:20px;line-height:1.44}
+#schedule .agenda20 :is(thead,tbody,tr,th,td),#schedule .agenda20 .research-list :is(li,.paper-head),#schedule .agenda-tabs{border-color:var(--rule)}
+#schedule .agenda20 thead th{background:var(--soft);color:var(--secondary);font:580 14px/1.4 'DM Sans',sans-serif;text-transform:none;letter-spacing:0}
+#schedule .agenda20 tbody .hour{color:var(--mid-ink)}
+#schedule .agenda20 :is(td.subject,summary){color:var(--mid-ink);font-weight:450}
+#schedule .agenda20 .subject summary:is(:hover,:focus-visible),#schedule .agenda20 .subject details[open] summary,#schedule .agenda20 .who:hover{color:var(--tone)}
+#schedule .agenda20 :is(.save,summary svg){color:var(--secondary)}
+#schedule .agenda20 .save:is(:hover,:focus-visible){background:var(--wash);color:var(--tone)}
+#schedule .agenda20 .save[aria-pressed=true] svg{fill:var(--tone);color:var(--tone)}
+#schedule .agenda20 tbody tr:is(.featured,:hover,:target,:focus-within),
+#schedule .agenda20 tbody tr.agenda-item:not(.featured):not(:target):hover,
+#schedule .agenda20 tbody tr.agenda-item.featured:focus-within{background:var(--soft)}
+#schedule .agenda20 tr:target{box-shadow:inset 3px 0 var(--tone)}
+#schedule .agenda20 tbody :is(tr.featured th,a:not(.who),.featured .subject a.panel-ask,.featured .subject a.panel-ask:hover){color:var(--tone);text-decoration-color:currentColor}
+#schedule .agenda20 .research-list li :is(.paper-link,.project-link),
+#schedule :is(.agenda-tabs button[aria-pressed=true],#export-times,#show-times){color:var(--tone)}
+#schedule .agenda20 .research-list :is(.paper-focus,.paper-head span,time),#schedule .agenda-tabs button,#schedule #saved-empty p{color:var(--secondary)}
+#schedule .agenda20 .research-list .paper-focus{color:var(--mid-ink)}
+#schedule .agenda-tabs button[aria-pressed=true]{border-color:var(--tone)}
+#schedule .agenda-tabs button:hover{color:var(--tone)}
+#schedule .agenda20 a.who{color:var(--ink)}
+@media(min-width:901px){
+ #schedule .agenda20 thead th:first-child{width:17.5%}
+ #schedule .agenda20 thead th:nth-child(2){width:26%}
+ #schedule .agenda20 th[scope=row],#schedule .agenda20 .hour,#schedule .agenda20 .subject{padding-block:9px;font-size:15.5px}
+ #schedule .agenda20 .who img,#schedule .agenda20 .who .rs-avatar{width:27px;height:27px}
+ #schedule .agenda20 summary{font-size:15.5px}
+ #schedule .agenda20 .savecell{padding-block:6px}
+}
+/* One challenge block, with a separate bookmark for each presentation. */
+#schedule .agenda20 .session-heading > *{padding-block:10px;font-weight:630}
+#schedule .agenda20 .challenge-session .agenda-item .hour{color:var(--secondary)}
+#schedule .agenda20 .challenge-session .agenda-item th{font-weight:550}
+@media(min-width:761px){
+ #schedule .agenda20 .challenge-session .agenda-item > *{padding-block:2.5px}
+ #schedule .agenda20 .challenge-session .agenda-item:not(:last-child) > *{border-bottom:0}
+ #schedule .agenda20 .challenge-session .agenda-item .hour{font-size:14px}
+ #schedule .agenda20 .challenge-session .agenda-item th{padding-left:clamp(20px,2.5vw,32px)}
+}
+@media(min-width:901px){
+ #schedule .agenda20 .session-heading th{font-size:15.5px}
+ #schedule .agenda20 .challenge-session .agenda-item :is(th,.subject){font-size:15px}
+}
+@media(max-width:760px){
+ #schedule .agenda20 tbody + tbody{border-top:0}
+ #schedule .agenda20 .session-heading{display:grid;align-items:center;grid-template-columns:max-content 1fr;gap:13px;padding:1px 9px;border-bottom:1px solid var(--rule)}
+ #schedule .agenda20 .challenge-session tr.agenda-item{padding-block:2px 6px}
+ #schedule .agenda20 .challenge-session .agenda-item:not(:last-child){border-bottom:0}
+ #schedule .agenda20 .challenge-session .agenda-item .subject{font-size:14px}
+ #schedule .agenda20 .challenge-session .agenda-item th{padding-left:10px}
+}
+@media(min-width:540px) and (max-width:760px){
+ #schedule .agenda20 .session-heading{grid-template-columns:106px 1fr;padding-inline:10px}
+ #schedule .agenda20 .challenge-session .agenda-item .subject{padding-left:10px}
+}
+@media(max-width:385px){
+ #schedule .agenda20 .session-heading{gap:9px;padding-inline:6px}
+ #schedule .agenda20 .challenge-session .agenda-item th{padding-left:0}
+}
+@media print{
+ #schedule .agenda20 .challenge-session{break-inside:avoid}
+}
+#posters .post-intro .lede{font-size:var(--read-type);line-height:1.55;margin:12px 0 22px;max-width:94ch}
+#posters .poster-facts dl>div{grid-template-columns:17.5% minmax(0,1fr);gap:0;padding:16px 0;border-color:var(--rule)}
+#posters .poster-facts :is(dt,dd){padding-inline:15px;font-size:var(--read-type)}
+#posters .poster-facts dt{font-weight:610;letter-spacing:-.015em}
+#posters .poster-facts dd{max-width:82ch}
+#posters .poster-submit{margin-top:20px;align-items:center;gap:10px 24px}
+#posters .deadline20{margin:0 auto 0 0;gap:4px 11px}
+#posters .deadline20 b{color:var(--ink);font-size:18px;letter-spacing:-.02em}
+#posters .deadline20 span{font-size:15px;color:var(--secondary)}
+#posters .poster-submit .btn{order:3;margin:0;background:var(--tone);border:0;min-height:44px;padding:11px 19px;border-radius:6px;font-weight:585;font-size:15px;color:white}
+#posters .poster-submit .btn:hover{background:var(--accent-hover)}
+#main #challenges {--track-ink:var(--tone);--track-rule:var(--rule);--track-copy:var(--mid-ink);--track-soft:var(--secondary);--track-body:var(--read-type)}
+#challenges .challenge-links a,#challenges a[data-hub],#challenges .challenge-rule a,#challenges .source-links a,#challenges .challenge-data>a{font-size:15px;font-weight:570;color:var(--tone)}
+#challenges .challenge-bridge,#challenges .challenge-lead{color:var(--mid-ink);font-size:var(--read-type);line-height:1.5;font-weight:440;margin:12px 0 0;max-width:none;letter-spacing:0}
+#challenges .challenge-bridge+.challenge-lead{margin-top:4px}
+#challenges .challenge-tracks{display:block;margin-top:23px}
+#challenges .challenge-tracks article{
+ display:grid;grid-template-rows:auto auto;grid-template-columns:minmax(200px,26%) minmax(0,1fr) 154px;gap:11px var(--space);padding:18px 0;
+ border-top:1px solid var(--rule);background:#fff;align-items:center;grid-row:auto
+}
+#challenges .challenge-tracks h3{grid-column:1;grid-row:1/3;align-self:center}
+#challenges .challenge-tracks .challenge-name{font-size:20px;line-height:1.32;align-items:baseline;color:var(--ink);font-weight:630;gap:12px;letter-spacing:-.02em}
+#challenges .challenge-name>span:last-child{font-size:15px;color:var(--tone);margin-left:0}
+#challenges .challenge-topic{font-size:16px;color:var(--mid-ink);line-height:1.4;font-weight:455;margin:4px 0 0 29px}
+#challenges .challenge-tracks p{grid-area:1/2;align-self:end;margin:0;font-size:var(--read-type);line-height:1.5}
+#challenges .challenge-tracks .track-preview{grid-area:1/3/3/4;gap:5px;margin:0}
+#challenges .track-preview .challenge-figure{width:114px}
+#challenges .track-preview .watch-demo{font-size:14px;font-weight:585}
+#challenges .challenge-tracks dl{grid-area:2/2;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:start;margin:0}
+#challenges .challenge-tracks dl>div{display:block;border:none;padding:0}
+#challenges .challenge-tracks dt{font-size:13px}
+#challenges .challenge-tracks dd{font-size:14.5px;font-weight:570;text-align:left;margin:2px 0 0}
+#challenges .challenge-key{padding-top:15px}
+#challenges .challenge-calendar{margin:0 0 18px}
+#challenges .challenge-calendar .challenge-rule{margin:3px 0 0}
+#challenges .challenge-rule p{font-size:15px}
+#challenges .challenge-sources h3,#challenges #resources summary{font-size:16px;letter-spacing:-.012em;font-weight:600}
+#challenges .challenge-sources .challenge-data,
+#challenges .challenge-sources .challenge-research{background:none;border:none;padding:11px 0}
+#challenges .challenge-sources>div+div{border-top:1px solid var(--rule)}
+#challenges .challenge-data #official-links>p{font-size:15px;color:var(--secondary)}
+#challenges .source-links{gap:7px 16px}
+#challenges .small-utilities{align-items:center}
+#challenges .small-utilities a{white-space:nowrap}
+.home .workshop-footer{border-color:var(--rule)}
+
+#dates [hidden]{display:none!important}
+@media(max-width:760px){
+ #main #challenges .sectiontitle{align-items:flex-start}
+ #main #challenges .challenge-links{justify-content:flex-start}
+}
+@media(max-width:980px){
+ #main #overview{grid-template-columns:1.45fr 1fr;column-gap:3%}
+ #challenges .challenge-tracks article{grid-template-columns:minmax(0,1fr) 132px;grid-template-rows:auto auto auto;gap:9px 18px}
+ #challenges .challenge-tracks h3{grid-area:1/1;align-self:start}
+ #challenges .challenge-tracks p{grid-area:2/1;align-self:start}
+ #challenges .challenge-tracks .track-preview{grid-area:1/2/3/3}
+ #challenges .challenge-tracks dl{grid-area:3/1/4/3;grid-template-columns:1.2fr 1fr}
+ #challenges .small-utilities{gap:8px 17px}
+ #challenges .challenge-rule{flex-wrap:wrap;gap:10px 18px}
+ #dates .dates-table :is(th,td),#posters .poster-facts :is(dt,dd){padding-inline:12px}
+}
+@media(max-width:760px){
+ body.home{--heading:27px;--pad:33px}
+ #main #overview{grid-template-columns:minmax(0,1fr);row-gap:20px}
+ #overview .at-a-glance{margin-top:0}
+ #overview .room-figure img{max-height:195px}
+ #topics .topic-head{margin-bottom:15px}
+ #topics .study{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:18px}
+ #topics .study .phase,#topics .study h3,#topics .study .example{grid-area:auto}
+ #topics .study .phase{font-size:15px;font-weight:580;color:var(--tone);gap:8px}
+ #topics .study .phase span{color:var(--tone);font-size:14px}
+ #topics .study h3{font-size:18px}
+ #schedule .agenda20{margin-top:10px}
+ #posters .poster-submit{gap:12px 19px}
+ #posters .deadline20{width:100%}
+ #posters .return-link{order:4}
+ #posters .poster-facts dl>div{grid-template-columns:20% minmax(0,1fr)}
+ #dates .dates-table :is(th,td),#posters .poster-facts :is(dt,dd){padding-inline:9px}
+ #main :is(#posters,#challenges) .sectiontitle{flex-wrap:wrap}
+ #main :is(#speakers,#organizers) .profile h3{font-size:16px}
+}
+@media(max-width:690px){
+ .dates-heading{row-gap:6px;margin-bottom:0}
+ #dates-filter{width:100%;gap:26px}
+ #dates .dates-heading>div:first-child{gap:4px 12px}
+ #dates .dates-heading>div>span{font-size:14px}
+ #dates .dates-table{font-size:15px;line-height:1.42}
+ #dates .dates-table tbody th{width:28%;max-width:114px;white-space:normal}
+ #dates .dates-table :is(th,td){padding:11px 8px;vertical-align:top}
+ #dates .dates-table td{padding-right:4px}
+ #dates .dates-table td>div{gap:2px 14px}
+ #overview .quicklinks a{font-size:14px;text-align:center;display:flex;flex-direction:column;gap:5px;line-height:1.26;padding-inline:4px}
+ #overview .quicklinks b{font-size:19px}
+ #overview .quicklinks b small{font-size:14px}
+ #challenges .challenge-tracks .challenge-name{font-size:19px}
+ #challenges .challenge-topic{margin-left:0;font-size:15.5px}
+}
+@media(max-width:545px){
+ body.home{--heading:26px}
+ #schedule #slotnote{margin-top:5px}
+ #challenges .challenge-tracks article{grid-template-columns:minmax(0,1fr) 103px;gap:12px 15px}
+ #challenges .challenge-tracks h3{align-self:center}
+ #challenges .challenge-tracks .track-preview{grid-area:1/2}
+ #challenges .track-preview .challenge-figure{width:min(100%,95px)}
+ #challenges .challenge-tracks p{grid-area:2/1/3/3}
+ #challenges .challenge-tracks dd{font-size:14px}
+ #challenges .challenge-tracks dl{gap:10px}
+ #posters .poster-facts dl>div{display:block;padding-block:14px}
+ #posters .poster-facts :is(dt,dd){padding:0;margin:0}
+ #posters .poster-facts dd{margin-top:3px}
+ #posters .poster-submit .btn{padding-inline:14px}
+ #posters .post-intro .lede{margin:12px 0 17px}
+ #main :is(#speakers,#posters,#challenges) .sectiontitle{gap:6px 12px}
+ #main #speakers .sectiontitle a{font-size:14px}
+}
+@media(max-width:379px){
+ #dates .dates-heading>div:first-child{width:100%}
+ #dates .dates-table tbody th{width:32%}
+ #dates-filter{gap:18px}
+ #dates .dates-table :is(th,td){padding-inline:6px}
+ #overview .quicklinks a{font-size:13px}
+ #overview .quicklinks b{font-size:17px}
+ #posters .poster-submit{gap:14px}
+ #challenges .challenge-tracks article{grid-template-columns:minmax(0,1fr) 96px;column-gap:10px}
+ #challenges .challenge-topic{font-size:15px}
+}
+@media print{
+ #dates-filter,#dates td a,.home .dates-mobile{display:none!important}
+ #dates tr{break-inside:avoid}
+ #dates tbody tr[hidden]{display:table-row!important}
+ #main #dates{padding-block:12px}
+}

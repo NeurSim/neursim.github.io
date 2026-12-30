@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tracks and rankings · NeurSim at CVPR 2027</title>
+<script>
+  const track = location.hash.slice(1);
+  const anchor = ['build','observe','act'].includes(track) ? track + '-ranking' : 'compare';
+  location.replace('../challenges/index.html#' + anchor);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../challenges/index.html#compare"></noscript>
+</head>
+<body><p><a href="../challenges/index.html#compare">Open tracks and rankings in the challenge guide</a></p></body>
+</html>
