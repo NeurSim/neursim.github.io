@@ -31,6 +31,12 @@ header{padding:20px 0;border-bottom:1px solid #243241}header a{display:flex;gap:
 a{color:var(--accent-light);text-decoration:none}a:hover{text-decoration:underline}header a:last-child{font-size:15px;letter-spacing:0;color:var(--accent-light)}
 main{flex:1;display:flex;flex-direction:column}section{margin:24px 0 10px}h1,p{margin:0}
 .label{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-light)}
+.scan-label{display:flex;align-items:baseline;gap:10px;font-size:14px;color:#bad0e0}
+.scan-label span::before{content:"·";margin-right:10px}
+@media(max-width:350px),(min-width:701px) and (max-width:799px){
+ .scan-label{display:block}
+ .scan-label span::before{content:none}
+}
 button{font:600 15px/1.4 DM,Arial,sans-serif;color:#d0deea;cursor:pointer;border:1px solid #395165;border-radius:7px;background:#112333;padding:10px 16px}button:hover{border-color:var(--accent-light-hover)}button[aria-pressed=true]{background:var(--accent-light);color:#062033;border-color:transparent}
 .modes{gap:7px}.zoom{gap:6px}.zoom button{font-size:14px;padding:6px 13px}
 .stage{position:relative;background:radial-gradient(ellipse at center,#122c3d 0%,#040e18 70%);height:clamp(367px,55svh,1024px);min-height:330px;flex:1;isolation:isolate}
@@ -75,7 +81,7 @@ header a:first-child{gap:6px;white-space:nowrap}header a:first-child span{color:
 <script defer src="assets/home/orbit.js?v=rs2"></script></head>
 <body>
 <header><a href="index.html">NeurSim <span>2027</span></a><a href="index.html#overview">← Back to workshop</a></header>
-<main id="viewer"><section><h1 class="label">Indoor RGB-D scan</h1>
+<main id="viewer"><section><div class="scan-label"><h1 class="label">Indoor RGB-D scan</h1><span>Data from RealSee</span></div>
 <div aria-label="Display mode" class="modes" role="group"><button aria-pressed="false" id="pts">Depth points</button><button aria-pressed="true" id="surface">Fused surface</button><button aria-pressed="false" id="travel" title="Connect camera positions in capture order">Capture order</button></div></section>
 <div class="stage">
 <div class="preview">
