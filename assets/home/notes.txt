@@ -1,7 +1,7 @@
 ﻿NeurSim | CVPR 2027
 Learning to simulate the world. Learning to act in it.
 
-Real-world Captures
+3D Scene Reconstruction
 
 A scan constrains what a room looks like and where its surfaces lie. Predicting how objects in that room will move under contact requires further assumptions. The film follows one scene through both stages, then shows how the outcome of an action can inform the next attempt.
 

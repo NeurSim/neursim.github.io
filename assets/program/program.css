@@ -20,13 +20,15 @@
  #cinema .frame-copy>div{display:block;min-height:0}
  #cinema .frame-copy #scene-caption{margin-top:3px;font-size:15px}
 }
+@media(max-width:760px){
+ .premiere .transport #steps-film button{min-height:54px;height:auto;font-size:clamp(11.5px,3.36vw,15px);line-height:1.18;letter-spacing:-.02em;text-align:center;align-items:center;padding-bottom:12px}
+ .premiere .transport #steps-film button small,.premiere .transport #steps-film button:not(:last-child):after{display:none}
+ .premiere .transport #steps-film button>span:not(.idx),.premiere .transport #steps-film button .wrap19{display:block}
+}
 @media(max-width:680px){
  .premiere>.stage-home .transport{padding:14px 0 20px}
  .premiere .transport{gap:clamp(8px,2.7vw,14px)}
- .premiere .transport #steps-film{gap:clamp(7px,2.6vw,14px)}
- .premiere .transport #steps-film button{min-height:54px;height:auto;font-size:clamp(11.5px,3.36vw,15px);line-height:1.18;letter-spacing:-.02em;text-align:center;align-items:center;padding-bottom:12px}
- .premiere .transport #steps-film button small{display:none}
- .premiere .transport #steps-film button>span:not(.idx),.premiere .transport #steps-film button .wrap19{display:block}
+ .premiere .transport #steps-film{grid-template-columns:minmax(max-content,1fr) repeat(2,minmax(0,1fr));gap:clamp(7px,2.6vw,14px)}
  .premiere .transport #enlarge,.premiere .transport #play-film{width:35px;height:35px}
  .premiere .transport #enlarge svg{width:15px;height:15px}
 }
