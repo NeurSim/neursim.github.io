@@ -32,10 +32,10 @@
 
 <link href="../assets/site.css?v=66" rel="stylesheet"/>
 <script defer="" src="../config.js?v=43"></script>
-<script defer="" src="../assets/site.js?v=59"></script>
+<script defer="" src="../assets/site.js?v=p27"></script>
 
 <link rel="stylesheet" href="../assets/reading.css?v=65"/>
-<link rel="stylesheet" href="../assets/guide.css?v=55"/>
+<link rel="stylesheet" href="../assets/guide.css?v=p27"/>
 <link href="../assets/track-demos/demos.css?v=66" rel="stylesheet"/>
 <link rel="stylesheet" href="../assets/guide-layout.css?v=59"/>
 <script defer src="../assets/guide-sections.js?v=58"></script>
@@ -55,7 +55,7 @@
     <h1>Challenge guide</h1>
     <div class="guide-meta">
       <a href="#dates" data-guide-deadline>Planned deadline · April 15, 2027 at 23:59 AoE</a>
-      <a href="#rules">US$5,000 in prizes</a>
+      <a href="#rules">US$5,000 in sponsorship</a>
     </div>
   </div>
   <div class="jump-band">
@@ -275,14 +275,14 @@
         <tbody>
           <tr>
             <th scope="row"><a href="#build">Build</a></th>
-            <td><span class="mobile-label" aria-hidden="true">Training</span><span>900 real + 8,100 synthetic<small>RealSee3D</small></span></td>
-            <td><span class="mobile-label" aria-hidden="true">Validation</span><span>50 real + 50 synthetic<small>RealSee3D</small></span></td>
+            <td><span class="mobile-label" aria-hidden="true">Training</span><span>900 real + 8,100 synthetic</span></td>
+            <td><span class="mobile-label" aria-hidden="true">Validation</span><span>50 real + 50 synthetic</span></td>
             <td><span class="mobile-label" aria-hidden="true">Hidden test</span><span>50 real + 50 synthetic</span></td>
           </tr>
           <tr>
             <th scope="row"><a href="#observe">Observe</a></th>
-            <td><span class="mobile-label" aria-hidden="true">Training</span><span>900 real + 8,100 synthetic<small>RealSee3D</small></span></td>
-            <td><span class="mobile-label" aria-hidden="true">Validation</span><span>50 real + 50 synthetic<small>RealSee3D</small></span></td>
+            <td><span class="mobile-label" aria-hidden="true">Training</span><span>900 real + 8,100 synthetic</span></td>
+            <td><span class="mobile-label" aria-hidden="true">Validation</span><span>50 real + 50 synthetic</span></td>
             <td><span class="mobile-label" aria-hidden="true">Hidden test</span><span>50 real + 50 synthetic<small>Sparse real views and dense synthetic trajectories</small></span></td>
           </tr>
           <tr>
@@ -300,18 +300,13 @@
       <div class="source-row">
         <h3>Research resources</h3>
         <div>
-          <p>Apply for <a class="ref" href="https://github.com/realsee-developer/RealSee3D">RealSee3D <span aria-hidden="true">↗</span></a> and request <a class="ref" href="https://huggingface.co/datasets/MrZihanWang/Image2Sim-V1">Image2Sim-V1 data and checkpoints <span aria-hidden="true">↗</span></a> separately. Each provider’s terms apply.</p>
+          <p>Build and Observe use training and validation scenes from <a class="ref" href="https://github.com/realsee-developer/RealSee3D">RealSee3D <span aria-hidden="true">↗</span></a>. For Act, see the <a class="ref" href="https://huggingface.co/datasets/MrZihanWang/Image2Sim-V1">Image2Sim-V1 data and checkpoints <span aria-hidden="true">↗</span></a>. Request access from each provider separately.</p>
           <p class="resource-links"><a href="https://github.com/realsee-developer/Argus">Argus <span aria-hidden="true">↗</span></a><a href="https://github.com/MrZihan/Image2Sim">Image2Sim <span aria-hidden="true">↗</span></a><a href="https://github.com/MrZihan/Image2Sim#train-image2nav-navigation-model">Image2Nav <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
       <details class="manual-more dataset-example" id="resources">
-        <summary>How the data and baselines work</summary>
-        <div class="example-source"><div><h3>Seeing the same scene from different views</h3>
-<p>RealSee3D pairs panoramas with depth and camera poses. Explore the Argus reconstruction from a new viewpoint to see which surfaces the original images constrain and where the model must infer geometry.</p>
-<a class="out" href="https://argus-paper.realsee.ai/#demo">Open the interactive Argus reconstruction<span aria-hidden="true" class="ext">↗</span></a></div>
-<figure><a aria-label="Open the RealSee3D examples at full size" href="../assets/realsee3d.png"><picture><source type="image/webp" srcset="../assets/realsee3d-preview.webp"/><img alt="Side-by-side examples from RealSee3D. A real home and a synthetic apartment with panoramic RGB and depth observations." height="1163" loading="lazy" src="../assets/realsee3d.png" width="4352"/></picture></a><figcaption>RealSee3D figure by RealSee · <a class="out" href="https://argus-paper.realsee.ai/#dataset">Argus project<span aria-hidden="true" class="ext">↗</span></a></figcaption></figure>
-</div>
-<p class="subnote">The challenge uses its own training and evaluation splits.</p>
+        <summary>Data splits and support</summary>
+        <p class="subnote">The challenge uses its own training and evaluation splits.</p>
 <p class="subnote">For dataset questions, <a href="../index.html#contact">email the organizers</a> with the track name and scene ID. Please omit private images and test files.</p>
       </details>
     </section>
@@ -329,7 +324,7 @@
           <div class="due-row"><dt>Apr 15</dt><dd><strong data-rule-deadline>Final entries due at 23:59 AoE (UTC−12)</strong><p>Submit your predictions and select one final entry per track.</p></dd></div>
           <div><dt>Apr 16–28</dt><dd>Organizers verify code and models and review the rankings.</dd></div>
           <div><dt>May 1</dt><dd>We announce the winners and invite them to present.</dd></div>
-          <div><dt data-date>Jun 20 or 21</dt><dd>Each track winner gives an eight-minute talk at the workshop in Seattle.</dd></div>
+          <div><dt data-date>Jun 20 or 21</dt><dd>Each track winner gives a <a href="#winner-talks">seven-minute presentation</a> at the workshop in Seattle. Awards follow the three presentations.</dd></div>
         </dl>
       </div>
     </section>
@@ -337,15 +332,15 @@
       <div class="section-line">
         <h2 id="rule-name">Rules and prizes</h2>
       </div>
-      <p class="section-note">RealSee sponsors <strong>US$5,000</strong> in prizes. Only verified entries qualify.</p>
+      <p class="section-note">Each track offers <strong>US$1,600</strong> in prizes. Only verified entries qualify.</p>
       <dl class="prize-row">
-        <div><dt>1st per track</dt><dd>$800</dd></div>
-        <div><dt>2nd per track</dt><dd>$400</dd></div>
-        <div><dt>3rd per track</dt><dd>$200</dd></div>
-        <div><dt>All-Track Award</dt><dd>$800</dd></div>
+        <div><dt>1st place</dt><dd>$1,000</dd></div>
+        <div><dt>2nd place</dt><dd>$400</dd></div>
+        <div><dt>3rd place</dt><dd>$200</dd></div>
       </dl>
       <dl class="rule-list">
-        <div><dt>All-Track Award</dt><dd>Earn a verified rank in all three tracks under the same team ID. The lowest average rank wins. In a tie, the team that placed higher in its weakest track wins. Teams still tied share the award. Winners can also earn individual track prizes.</dd></div>
+        <div><dt>Certificates</dt><dd>The first-place team in each track receives a certificate.</dd></div>
+        <div id="winner-talks"><dt>Winner presentations</dt><dd>Each track winner must submit a video in advance and narrate it live at the workshop. The organizers will play the three videos back to back, with a <strong>strict seven-minute limit per team</strong>.</dd></div>
         <div><dt>Entry limits</dt><dd>Each team may submit <strong>up to 10 entries per track</strong> and select one for the final ranking. You can validate locally as often as you like. Platform failures do not count toward the limit.</dd></div>
         <div><dt>Eligibility</dt><dd>Organizers, challenge developers and anyone with access to private test references are ineligible for rankings and awards.</dd></div>
         <div><dt>External resources</dt><dd>You may use external training data, models and agents. Disclose these resources, including any large models and APIs you use, and follow their licenses.</dd></div>

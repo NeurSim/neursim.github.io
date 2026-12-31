@@ -73,7 +73,7 @@
 #main :is(#speakers,#organizers) .affiliation{color:var(--secondary);font-size:14px}
 #schedule #slotnote{font-size:var(--read-type);color:var(--mid-ink);margin-top:10px}
 #schedule .tip-line{font-size:15px;color:var(--secondary);margin-top:2px}
-#schedule :is(.agenda20,.agenda20 summary,.agenda20 .subject,.agenda20 .hour,.agenda20 .panel-question,.agenda20 tbody th,.paper-head,.paper-head b){color:var(--ink)}
+#schedule :is(.agenda20,.agenda20 summary,.agenda20 .subject,.agenda20 .hour,.agenda20 tbody th,.paper-head,.paper-head b){color:var(--ink)}
 #schedule .agenda20{margin-top:20px;line-height:1.44}
 #schedule .agenda20 :is(thead,tbody,tr,th,td),#schedule .agenda20 .research-list :is(li,.paper-head),#schedule .agenda-tabs{border-color:var(--rule)}
 #schedule .agenda20 thead th{background:var(--soft);color:var(--secondary);font:580 14px/1.4 'DM Sans',sans-serif;text-transform:none;letter-spacing:0}
@@ -87,7 +87,7 @@
 #schedule .agenda20 tbody tr.agenda-item:not(.featured):not(:target):hover,
 #schedule .agenda20 tbody tr.agenda-item.featured:focus-within{background:var(--soft)}
 #schedule .agenda20 tr:target{box-shadow:inset 3px 0 var(--tone)}
-#schedule .agenda20 tbody :is(tr.featured th,a:not(.who),.featured .subject a.panel-ask,.featured .subject a.panel-ask:hover){color:var(--tone);text-decoration-color:currentColor}
+#schedule .agenda20 tbody :is(tr.featured th,a:not(.who)){color:var(--tone);text-decoration-color:currentColor}
 #schedule .agenda20 .research-list li :is(.paper-link,.project-link),
 #schedule :is(.agenda-tabs button[aria-pressed=true],#export-times,#show-times){color:var(--tone)}
 #schedule .agenda20 .research-list :is(.paper-focus,.paper-head span,time),#schedule .agenda-tabs button,#schedule #saved-empty p{color:var(--secondary)}
@@ -99,11 +99,13 @@
  #schedule .agenda20 thead th:first-child{width:17.5%}
  #schedule .agenda20 thead th:nth-child(2){width:26%}
  #schedule .agenda20 th[scope=row],#schedule .agenda20 .hour,#schedule .agenda20 .subject{padding-block:9px;font-size:15.5px}
- #schedule .agenda20 .who img,#schedule .agenda20 .who .rs-avatar{width:27px;height:27px}
+ #schedule .agenda20 .who img{width:27px;height:27px}
  #schedule .agenda20 summary{font-size:15.5px}
  #schedule .agenda20 .savecell{padding-block:6px}
 }
 /* One challenge block, with a separate bookmark for each presentation. */
+#schedule .agenda20 .session-overview{display:flex;align-items:baseline;justify-content:space-between;gap:3px 16px;flex-wrap:wrap}
+#schedule .agenda20 .session-overview a{display:inline;min-height:0;font-size:14px;font-weight:500;line-height:1.4;text-wrap:pretty}
 #schedule .agenda20 .session-heading > *{padding-block:10px;font-weight:630}
 #schedule .agenda20 .challenge-session .agenda-item .hour{color:var(--secondary)}
 #schedule .agenda20 .challenge-session .agenda-item th{font-weight:550}

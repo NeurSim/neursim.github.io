@@ -90,7 +90,7 @@
 .topic-head{justify-content:space-between;gap:10px 22px;flex-wrap:wrap;margin-bottom:29px}
 .topic-head h2{font-size:clamp(32px,3.2vw,47px);letter-spacing:-.036em}
 .topic-head a{font-size:16px}
-.who img,.who .rs-avatar{display:block;object-fit:cover;object-position:50% 28%;border-radius:50%;background:#edf3fc;flex:none}
+.who img{display:block;object-fit:cover;object-position:50% 28%;border-radius:50%;background:#edf3fc;flex:none}
 /* Schedule */
 .program .sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .agenda-tabs{gap:18px;border-bottom:1px solid #436072}
@@ -119,10 +119,9 @@
 .agenda20 a{color:inherit;text-decoration:underline;text-decoration-color:#78979f;text-underline-offset:4px}
 .agenda20 a:hover{color:var(--highlight)}
 .agenda20 :is(th,td) .who{text-decoration:none;gap:12px}
-.who img,.who .rs-avatar{width:32px;height:32px}
+.who img{width:32px;height:32px}
 
 /* Keep just the blue symbol from the footer logo inside the speaker portrait. */
-.who .rs-avatar::before{content:"";display:block;width:60%;height:100%;margin:auto;background:url(../realsee.webp) 17.874% center / auto 225% no-repeat}
 .agenda20 tr.featured{background:#153443}
 .agenda20 tr.featured th{color:var(--highlight)}
 .agenda20 tr:target{background:#194554;box-shadow:inset 3px 0 0 var(--highlight)}
@@ -165,7 +164,7 @@
  .agenda20 th,.agenda20 td{padding-inline:6px}
  .agenda20 .subject,.agenda20 summary{font-size:14px}
  .agenda20 :is(th,td) .who{gap:7px}
- .who img,.who .rs-avatar{width:26px;height:26px}
+ .who img{width:26px;height:26px}
  .agenda-tabs button{min-height:40px;font-size:14px;padding:7px 1px}
 }
 @media(max-width:760px){
@@ -186,7 +185,7 @@
  .agenda20 .subject{grid-column:1/-1;grid-row:3;font-size:14px;line-height:1.43}
  .agenda20 .savecell{grid-column:2;grid-row:1/3;place-self:center;width:auto}
  .agenda20 .save{width:40px;height:40px}
- .who img,.who .rs-avatar{display:none}
+ .who img{display:none}
  .agenda20 summary{font-size:14.5px;line-height:1.4;padding:0;gap:8px;color:#cfdee9}
  .agenda20 summary svg{margin-right:13px;width:16px}
  .talk-info p{padding:7px 0 0;font-size:14px}

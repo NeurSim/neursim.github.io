@@ -5,9 +5,9 @@ Real-world Captures
 
 A scan constrains what a room looks like and where its surfaces lie. Predicting how objects in that room will move under contact requires further assumptions. The film follows one scene through both stages, then shows how the outcome of an action can inform the next attempt.
 
-RealSee provided the apartment capture and its corresponding furnished Blender scene. The opening view is a perspective projection of a panorama from the living room. For each of the 27 panoramas, we kept all measured depths and filled gaps using Argus predictions from the same capture. We aligned these predictions to the measured depth within the estimated vertical crop and excluded uncertain edges. The filled values are estimates. We then back-projected the radial depths using the registered camera poses. The film starts in the living room for a continuous transition. The viewer follows the original capture order.
+The opening view is a perspective projection of a panorama from the living room. For each of the 27 panoramas, we kept all measured depths and filled gaps using Argus predictions from the same capture. We aligned these predictions to the measured depth within the estimated vertical crop and excluded uncertain edges. The filled values are estimates. We then back-projected the radial depths using the registered camera poses. The film starts in the living room for a continuous transition. The viewer follows the original capture order.
 
-The interactive surface is the original textured scan, cut below the ceiling for visibility. The points sample the depth maps after completion. The line joins successive camera positions and does not represent continuous tracking. The simulation uses the aligned, furnished RealSee scene.
+The interactive surface is the original textured scan, cut below the ceiling for visibility. The points sample the depth maps after completion. The line joins successive camera positions and does not represent continuous tracking. The simulation uses the aligned, furnished apartment.
 
 Physical Simulation
 
@@ -27,7 +27,7 @@ All three trials use the same camera position at contact. Playback slows as the 
 
 Sources and credits
 
-RealSee · Real2Sim. Panoramas, depth, camera poses, textured scan and furnished scene supplied by RealSee for this local preview.
+RealSee supplied the RGB-D panoramas, camera poses, textured scan and furnished Blender scene for the film and 3D viewer.
 
 Sharpa North D01-W HA1.2 and Wave hands. Copyright 2025 Sharpa Group.
 https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01

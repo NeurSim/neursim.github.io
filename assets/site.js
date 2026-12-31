@@ -78,15 +78,13 @@
   else all('[data-nus] img').forEach(img=>{img.src=img.dataset.src});
   if(!c.workshopDay&&c.room)all('[data-room]').forEach(el=>el.textContent=c.room);
   const fixed=['morning','afternoon'].includes(c.slot);
+  all('[data-clock]').forEach(el=>{
+    el.textContent=el.dataset.clock.replace(/\d\d(?=:)/g,h=>String(Number(h)+(c.slot==='afternoon'?5:0)).padStart(2,'0'))
+  });
   if($('#program-rows')){
-    const render=s=>{
-      all('[data-clock]').forEach(el=>{
-        el.textContent=el.dataset.clock.replace(/\d\d(?=:)/g,h=>String(Number(h)+(s==='afternoon'?5:0)).padStart(2,'0'))
-      });
-      const times=s==='morning'?'08:00–12:50':'13:00–17:50';
-      $('#slotnote').textContent=fixed?times+' PDT (Seattle) · Talk titles and order are provisional.':times+' PDT (Seattle) · Times and talk titles are provisional.';
-    };
-    render(fixed?c.slot:'morning');
+    const start=$('#opening .hour').textContent.split('–')[0];
+    const end=$('#closing .hour').textContent.split('–')[1];
+    $('#slotnote').textContent=start+'–'+end+' PDT (Seattle) · '+(fixed?'Talk titles and order are provisional.':'Times and talk titles are provisional.');
   }
 // Only official challenge links go into the live resource and standings controls.
   if ($('#entry-dates, .guide-body')) {

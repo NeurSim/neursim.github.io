@@ -48,7 +48,7 @@ entries.forEach(row=>{
 download.onclick=()=>{
  const d=['NeurSim · CVPR 2027',document.querySelector('[data-date]').textContent+' · Seattle, WA',$('#slotnote').textContent,''];
  entries.filter(row=>saved.has(row.id)).forEach(row=>{
-  const session=row.querySelector('.save').dataset.name,item=row.querySelector('summary, .panel-question')||row.querySelector('.subject');
+  const session=row.querySelector('.save').dataset.name,item=row.querySelector('summary')||row.querySelector('.subject');
   d.push(row.querySelector('.hour').textContent+'   '+session,item.textContent.trim(),'')
  });
  const url=URL.createObjectURL(new Blob([d.join('\r\n')],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');

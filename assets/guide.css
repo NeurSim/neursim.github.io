@@ -139,7 +139,8 @@
 .date-list .due-row:not(.is-past){box-shadow:inset 3px 0 var(--tone);background:var(--wash)}
 .date-list .due-row:not(.is-past) dt{color:var(--tone)}
 .date-list .due-row p{margin-top:3px;font-size:15px}
-.handbook .prize-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 26px}
+#winner-talks{scroll-margin-top:calc(var(--guide-bar) + 12px)}
+.handbook .prize-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 26px}
 .prize-row>div{padding-inline:16px;text-align:center}
 .prize-row>div+div{border-left:1px solid var(--rule)}
 .prize-row dt{font-size:15px}
@@ -223,8 +224,6 @@
  .date-list>div{grid-template-columns:26% minmax(0,1fr)}
  .splits tbody th:first-child{width:100%;display:block;background:var(--soft);padding:9px 10px;font-size:16px}
  .splits tbody td{display:grid;grid-template-columns:clamp(90px,24vw,120px) minmax(0,1fr);gap:10px;padding:11px 10px}
- .handbook .prize-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 0}
- .prize-row>div:nth-child(3){border-left:0}
 }
 @media(max-width:600px){
  .handbook{--cell:8px;--guide-bar:45px}
@@ -247,7 +246,7 @@
  .calendar-block .chapter-index{font-size:14px}
  .calendar-block .time-note{font-size:14.5px}
  .calendar-block .ref{margin-left:0}
- .prize-row>div{padding-inline:6px}
+ .prize-row>div{padding-inline:2px}
  .prize-row dt{font-size:14px}
  .manual-end{gap:4px 16px;justify-content:space-between;font-size:14px}
 }

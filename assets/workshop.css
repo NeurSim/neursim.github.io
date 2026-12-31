@@ -111,10 +111,6 @@ main .sectiontitle .inline:hover,#topics .inline:hover,#challenges .guide-link:h
 }
 #schedule .agenda20{margin-top:20px}
 #schedule .featured .subject a{color:#d6e8ff;text-underline-offset:4px}
-#schedule .panel-question{display:block;font-weight:500;color:#f4f9fc;text-wrap:pretty}
-#schedule .featured .subject a.panel-ask{display:inline-flex;align-items:baseline;gap:.32em;padding:6px 0 2px;font-weight:600;color:var(--highlight);text-decoration-color:#769dcc}
-#schedule .featured .subject a.panel-ask:is(:hover,:focus-visible){color:#fff;text-decoration-color:currentColor}
-@media print{#schedule .panel-question{color:#123}#schedule .panel-ask{display:none}}
 #posters{gap:7%;align-items:center}
 #posters .lede{font-size:clamp(17px,1.27vw,19px);line-height:1.53;color:var(--mid-ink);text-wrap:pretty;margin-top:18px}
 #posters .deadline20{margin-top:14px}
@@ -147,7 +143,7 @@ main .sectiontitle .inline:hover,#topics .inline:hover,#challenges .guide-link:h
 .workshop-partners{gap:clamp(24px,3.4vw,48px)}
 .workshop-partners a{justify-content:center;height:clamp(40px,4.5vw,55px)}
 .workshop-partners .nuslogo{width:clamp(144px,16vw,190px)}
-.workshop-partners .rs-mark{width:clamp(118px,13.5vw,162px);overflow:hidden}
+.workshop-partners .rs-mark{width:clamp(96px,10.5vw,126px);overflow:hidden}
 .workshop-footer address{gap:clamp(10px,1vw,15px);font-size:clamp(14px,1.25vw,16px);font-style:normal}
 .workshop-footer strong{font-weight:650;margin-right:4px}
 .workshop-footer address a{color:var(--tone);text-decoration:none;white-space:nowrap;padding-block:6px}
@@ -156,7 +152,7 @@ main .sectiontitle .inline:hover,#topics .inline:hover,#challenges .guide-link:h
 @media(max-width:760px){
  .workshop-footer{flex-direction:column;gap:12px;padding-block:22px}
  .workshop-partners .nuslogo{width:min(39vw,160px)}
- .workshop-partners .rs-mark{width:min(32vw,132px)}
+ .workshop-partners .rs-mark{width:min(27vw,104px)}
 }
 @media(max-width:480px){
  .workshop-footer address{display:grid;grid-template-columns:auto auto;gap:0 15px}
@@ -360,7 +356,7 @@ main .sectiontitle .inline:hover,#topics .inline:hover,#challenges .guide-link:h
 html.theater-on{overflow:hidden;scroll-behavior:auto}
 .premiere:has(#cinema[open]){overflow-anchor:none}
 #overview .room-figure picture{display:block;width:100%;max-width:100%}
-#speakers .people-links a,#challenges .guide-link,.agenda20 a.panel-ask{min-height:40px}
+#speakers .people-links a,#challenges .guide-link{min-height:40px}
 #overview .quicklinks a{min-height:36px}
 #overview .early-poster{padding-block:7px}
 #speakers .person,#organizers .org,.track-row{scroll-margin-top:16px}
@@ -403,7 +399,7 @@ html.theater-on{overflow:hidden;scroll-behavior:auto}
  .head #menu{min-width:37px}
 }
 @media print{
- #schedule .agenda20 :is(.hour,.subject,th,summary,.panel-question),#schedule .agenda20 .who,#schedule .agenda20 .featured .subject a{color:#122536}
+ #schedule .agenda20 :is(.hour,.subject,th,summary),#schedule .agenda20 .who,#schedule .agenda20 .featured .subject a{color:#122536}
 }
 
 /* Schedule controls and sessions. */
@@ -416,10 +412,8 @@ html.theater-on{overflow:hidden;scroll-behavior:auto}
 #schedule .agenda20 .who{align-items:center}
 #schedule .agenda20 .who picture{display:block;flex:none}
 #schedule .agenda20 .who picture source{display:none}
-#schedule #industry .who::before{display:none}
 #schedule .agenda20 summary:is(:hover,:focus-visible) svg{color:currentColor}
 #schedule .agenda20 .paper-links a{padding-block:2px}
-#schedule .agenda20 .featured .subject .panel-ask{min-height:37px;align-items:center}
 #schedule .agenda20 .save svg{width:17px;height:18px}
 #schedule .agenda20 tr:focus-within,#schedule .agenda20 tr:not(.featured):not(:target):hover{background-color:#12293a}
 #schedule .agenda20 tr.featured:focus-within{background-color:#1b404d}
@@ -451,12 +445,11 @@ html.theater-on{overflow:hidden;scroll-behavior:auto}
  #schedule .paper-links a{font-size:14.5px}
  #schedule .research-list time{font-size:11.5px}
  #schedule .agenda20 .featured .subject{padding-right:10px}
- #schedule .agenda20 .featured .subject a.panel-ask{display:flex;width:max-content;margin:3px 0 -5px;min-height:42px}
  #schedule .tip-line,#schedule #slotnote{text-wrap:pretty}
 }
 @media(min-width:540px) and (max-width:760px){
  #schedule .agenda20 tr.agenda-item{grid-template-columns:106px minmax(0,1fr) 44px;padding:6px 6px 10px 10px;row-gap:1px}
- #schedule .agenda20 .who img,#schedule .agenda20 .who .rs-avatar{display:block;width:26px;height:26px}
+ #schedule .agenda20 .who img{display:block;width:26px;height:26px}
  #schedule .agenda20 tbody .hour{font-size:14px}
  #schedule .agenda20 tbody .subject{grid-column:2/-1}
  #schedule .agenda20 tbody th a{min-height:35px}
